@@ -1,0 +1,15 @@
+# TITLES & CHARMS — loadout MVP: 3 archetype (doc 02 §6: content_garden, draw_rule, score_lens).
+titles:
+  - title_id: than_van
+    name: "Thần Văn"
+    archetype: content_garden
+    params: { unlock_tag: scholar }     # mở các lá/thread gắn tag scholar
+  - title_id: phuc_tinh
+    name: "Phúc Tinh Chiếu Mệnh"
+    archetype: draw_rule
+    params: { draw_count: 2, pick: 1 }  # mỗi stage: bốc 2 lá chọn 1, một lần
+  - title_id: dao_si
+    name: "Đạo Sĩ"
+    archetype: score_lens
+    params: { weights_override: { fame_each: 0, tale_each: 600, longevity_per_year: 14 } }
+charms: []                              # hệ phù hộ đầy đủ: làm sau (doc 05 §11)

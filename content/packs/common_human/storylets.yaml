@@ -1,0 +1,352 @@
+storylets:
+  # =========================================================
+  # NHÓM A — CROSS_LIFE (nghiệp quả xuyên kiếp, weave_level: deep)
+  # =========================================================
+  - id: stranger_asks_for_water
+    pack: common_human
+    type: choice
+    tone: dark
+    weave_level: deep
+    weight: 2
+    one_time: true
+    conditions:
+      cross_life: { has_unsettled_debt: i_owe }
+      life_stage: [adulthood, twilight]
+    character: "{creditor}"
+    text: "Một người lạ dừng chân trước cổng, xin bát nước uống. Nhìn kỹ mặt người ấy, sống lưng bỗng lạnh, như mắc họ một điều gì rất nặng mà không nhớ nổi là gì."
+    choices:
+      - id: invite_to_eat
+        text: "Mời vào dùng cơm"
+        effects: [{ life_karma: +15 }, { affection: "{creditor}", delta: +3 }, { settle_debt: "{creditor}" }]
+        result_text: "Người lạ ăn xong, cúi đầu thật sâu rồi lặng lẽ đi. Trong lòng nhẹ hẳn, như vừa buông xuống một gánh không tên."
+      - id: chase_away
+        text: "Xua đi cho khuất mắt"
+        effects: [{ life_karma: -5 }, { escalate_debt: "{creditor}" }]
+        result_text: "Người ấy quay đi không một lời, nhưng ánh mắt để lại một thứ gì nặng hơn cả trước khi họ tới."
+      - id: give_water_only
+        text: "Múc bát nước rồi tiễn"
+        effects: []
+        result_text: "Người lạ uống cạn, gật đầu cảm ơn rồi khuất sau rặng cây. Gánh nặng vô hình vẫn còn đó, chưa vơi cũng chưa thêm."
+
+  - id: debt_collector_from_past
+    pack: common_human
+    type: choice
+    tone: dark
+    weave_level: deep
+    weight: 2
+    one_time: true
+    conditions:
+      cross_life: { has_unsettled_debt: i_owe }
+      life_stage: adulthood
+    character: "{creditor}"
+    text: "Một kẻ lạ mặt tìm tới, kiếm chuyện gây khó dễ dù chẳng có duyên cớ gì. Ánh mắt hằn học như đang đòi một món nợ không lời."
+    choices:
+      - id: endure_and_compensate
+        text: "Nhẫn nhịn, đền bù cho yên"
+        effects: [{ light: wealth, delta: -1 }, { life_karma: +5 }, { settle_debt: "{creditor}" }]
+        result_text: "Của đi thay người, chuyện cũng nguôi. Kẻ ấy quay lưng, ánh mắt hằn học đã dịu đi phần nào."
+      - id: argue_to_the_end
+        text: "Cãi lý tới cùng"
+        effects: [{ life_karma: -5 }, { escalate_debt: "{creditor}" }]
+        result_text: "Hai bên lời qua tiếng lại tới tối mịt. Kẻ ấy bỏ đi nhưng cơn ấm ức thì vẫn đọng lại đâu đó."
+      - id: walk_away
+        text: "Lánh đi, không đôi co"
+        effects: []
+        result_text: "Quay lưng bước thẳng, mặc kẻ ấy đứng lại chửi đổng sau lưng. Chuyện coi như xong, mà lòng vẫn thấy vướng."
+
+  - id: old_debtor_now_fallen
+    pack: common_human
+    type: choice
+    tone: tragic
+    weave_level: deep
+    weight: 2
+    one_time: true
+    conditions:
+      cross_life: { has_unsettled_debt: owed_to_me }
+      life_stage: [adulthood, twilight]
+    character: "{creditor}"
+    text: "Giữa góc chợ, một người sa cơ ngồi co ro xin ăn. Nhìn thấy mà lòng ấm lạ, như người này từng cho mình một điều tốt, dù không nhớ nổi là gì."
+    choices:
+      - id: forgive_and_help
+        text: "Tha thứ, giúp một tay"
+        effects: [{ life_karma: +15 }, { settle_debt: "{creditor}" }]
+        result_text: "Người ấy ngẩng lên, mắt ầng ậc nước. Không ai nói thêm câu nào, nhưng cả hai đều nhẹ hẳn người."
+      - id: demand_repay
+        text: "Đòi cho bằng được"
+        effects: [{ life_karma: -10 }, { escalate_debt: "{creditor}" }]
+        result_text: "Người ấy cúi đầu chịu trận, không cãi một lời. Nhưng cái nợ không tên kia, thay vì vơi, lại càng dày thêm."
+      - id: pass_by
+        text: "Lặng lẽ đi qua"
+        effects: []
+        result_text: "Bước chân vẫn đi, chỉ có lòng là khựng lại một nhịp. Cái gì đó vừa lướt qua rồi tan vào đám đông."
+
+  - id: familiar_warmth_stranger
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: deep
+    weight: 2
+    one_time: true
+    conditions:
+      cross_life: { has_unsettled_debt: owed_to_me }
+      life_stage: youth
+    character: "{creditor}"
+    text: "Người mới tới làng cứ tự nhiên thân thiết, hỏi han, giúp đỡ như đã quen nhau tự bao giờ. Lạ mà chẳng thấy ngại."
+    choices:
+      - id: open_hearted
+        text: "Mở lòng kết thân"
+        effects: [{ affection: "{creditor}", delta: +2 }, { settle_debt: "{creditor}" }, { life_karma: +5 }]
+        result_text: "Chưa quen bao lâu mà thân thiết như đã lâu năm. Có một niềm vui nhè nhẹ, không rõ vì đâu mà có."
+      - id: keep_distance
+        text: "Giữ khoảng cách"
+        effects: []
+        result_text: "Đáp lễ vừa đủ rồi thôi, không thân thêm. Người ấy cũng không nài, chỉ cười rồi quay đi."
+
+  # =========================================================
+  # NHÓM B — SLOT ĐỘNG (đọc affection, chọn nhân vật gần nhất)
+  # =========================================================
+  - id: friends_at_the_gate
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    conditions:
+      life_stage: youth
+    text: "Tan buổi, ngoài ngõ đã có người đứng chờ, tay đút túi, ý cười."
+    choices:
+      - kind: slot
+        slot: friend_to_hang_out
+        source: "affection >= 6"
+        take: 2
+        priority: closest
+        text_template: "Đi chơi với {name}"
+        effects: [{ affection: "{soul}", delta: +1 }, { stat: intellect, delta: -1 }]
+        result_text: "Rong ruổi khắp đường làng với {name} tới lúc trời sập tối, chuyện gì cũng đem ra kể."
+      - id: stay_help_mother
+        text: "Ở nhà đỡ mẹ"
+        effects: [{ affection: S_mother, delta: +1 }]
+        result_text: "Mẹ không nói gì nhiều, chỉ nhìn qua rồi mỉm cười, tay vẫn thoăn thoắt việc nhà."
+      - id: alone_time
+        text: "Lủi thủi một mình"
+        effects: [{ flag: enjoys_solitude }]
+        result_text: "Ngồi một góc sân nhìn trời chiều, thấy vậy cũng chẳng buồn, chỉ là quen."
+
+  - id: who_to_confide
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    conditions:
+      life_stage: adulthood
+    text: "Có chuyện khó nói cứ quẩn mãi trong lòng, không biết ngỏ cùng ai."
+    choices:
+      - kind: slot
+        slot: confidant
+        source: "affection >= 7"
+        take: 2
+        priority: closest
+        text_template: "Tìm {name} giãi bày"
+        effects: [{ affection: "{soul}", delta: +2 }]
+        result_text: "{name} lặng nghe hết, không phán xét câu nào. Nói ra rồi mới thấy lòng nhẹ được phân nửa."
+      - id: swallow_it
+        text: "Nuốt vào trong"
+        effects: [{ flag: quiet_burden }]
+        result_text: "Chuyện vẫn nằm nguyên trong lòng, chẳng ai hay. Đêm ấy trở mình mãi không ngủ được."
+
+  - id: wedding_invite_neighbor
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    conditions:
+      life_stage: adulthood
+    text: "Xóm giềng có đám cưới, người ra kẻ vào tíu tít, đang thiếu tay phụ giúp."
+    choices:
+      - kind: slot
+        slot: help_whose_wedding
+        source: "affection >= 5"
+        take: 2
+        priority: closest
+        text_template: "Sang phụ nhà {name}"
+        effects: [{ affection: "{soul}", delta: +1 }, { light: wealth, delta: -1 }]
+        result_text: "Bận rộn cả buổi bên nhà {name}, tiền mừng cũng vơi đi ít nhiều, nhưng nhìn đôi trẻ vui mà lòng cũng ấm."
+      - id: busy_at_home
+        text: "Bận việc nhà, không sang"
+        effects: []
+        result_text: "Ở nhà lo xong việc, chỉ nghe tiếng trống, tiếng cười vọng sang từ phía xóm bên."
+
+  - id: deathbed_visit
+    pack: common_human
+    type: choice
+    tone: tragic
+    weave_level: reactive
+    conditions:
+      life_stage: twilight
+    text: "Nghe tin người quen trở bệnh nặng, chẳng biết còn được bao lâu."
+    choices:
+      - kind: slot
+        slot: visit_dying
+        source: "affection >= 6"
+        take: 1
+        priority: closest
+        text_template: "Chống gậy sang thăm {name}"
+        effects: [{ affection: "{soul}", delta: +3 }, { life_karma: +5 }]
+        result_text: "{name} nắm chặt tay, không nói được nhiều, chỉ có ánh mắt là đủ để hiểu hết."
+      - id: too_old_too_far
+        text: "Già rồi, đường xa"
+        effects: [{ flag: regret_seed }]
+        result_text: "Ngồi tựa cửa nhìn về phía xa, trong lòng biết mình sẽ còn nhớ tới chuyện này rất lâu."
+
+  # =========================================================
+  # NHÓM C — PHỔ QUÁT, rải đủ đời người
+  # =========================================================
+  - id: childhood_street_game
+    pack: common_human
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      life_stage: childhood
+    text: "Chiều xuống, lũ trẻ tụ ngoài ngõ chơi ô ăn quan, tiếng cười giòn cả một khúc đường."
+    choices:
+      - id: join_game
+        text: "Nhập cuộc chơi"
+        check: { stat: charm, difficulty: 10 }
+        on_success: { effects: [{ affection: S_childhood_friend, delta: +1 }] }
+        on_fail: { effects: [{ stat: charm, delta: -1 }] }
+        result_text: "Cuộc chơi ồn ào tới lúc mẹ gọi về, đứa nào cũng lấm lem mà cười tít mắt."
+      - id: watch_from_afar
+        text: "Đứng nhìn từ xa"
+        effects: []
+        result_text: "Chỉ đứng ngoài nhìn, tay mân mê vạt áo. Trong bụng cũng thấy vui vui lây."
+
+  - id: childhood_scolded_unfairly
+    pack: common_human
+    type: choice
+    tone: tragic
+    weave_level: flat
+    one_time: true
+    conditions:
+      life_stage: childhood
+    text: "Bị mắng oan một chuyện chẳng phải do mình. Miệng muốn cãi mà nước mắt cứ chực trào."
+    choices:
+      - id: talk_back
+        text: "Cãi lại cho ra lẽ"
+        effects: [{ reward_trait: sharp_tongue }]
+        result_text: "Cãi tới cùng, dù bị mắng thêm một trận. Nhưng từ đó, chẳng ai còn dám đổ oan dễ dàng."
+      - id: stay_silent
+        text: "Nín lặng, không cãi"
+        effects: [{ reward_trait: soft_heart }]
+        result_text: "Cúi đầu chịu trận, nước mắt giấu sau vạt áo. Chuyện qua rồi, nhưng cái ấm ức thì cứ lắng lại trong lòng."
+
+  - id: youth_first_affection
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      life_stage: youth
+    character: S_neighbor_girl
+    text: "Không hiểu từ bao giờ, mỗi lần gặp người ấy ngoài đường, tim cứ đập nhanh hơn thường lệ."
+    choices:
+      - id: confess_feelings
+        text: "Ngỏ lời"
+        effects: [{ affection: S_neighbor_girl, delta: +2 }]
+        result_text: "Nói ra rồi, ngượng chín cả mặt. Nhưng từ hôm ấy, ánh mắt gặp nhau đã khác trước."
+      - id: keep_quiet
+        text: "Giữ trong lòng"
+        effects: [{ flag: unspoken_affection }]
+        result_text: "Không nói gì, chỉ lặng lẽ nhìn theo bóng người khuất sau rặng tre. Lòng cứ vấn vương mãi không thôi."
+
+  - id: acquaintance_asks_to_borrow
+    pack: common_human
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      life_stage: adulthood
+    character: S_tea_seller
+    text: "Người quen ghé qua, ngập ngừng ngỏ ý muốn vay ít tiền, ánh mắt tránh né đầy ngại ngùng."
+    choices:
+      - id: lend_money
+        text: "Cho vay"
+        effects: [{ light: wealth, delta: -1 }, { affection: S_tea_seller, delta: +2 }]
+        result_text: "Người ấy cảm ơn rối rít, hẹn ngày trả. Nhìn nhau mà thấy tình nghĩa xóm giềng cũng đáng quý."
+      - id: refuse_gracefully
+        text: "Khéo léo từ chối"
+        check: { stat: charm, difficulty: 12 }
+        on_success: { effects: [] }
+        on_fail: { effects: [{ affection: S_tea_seller, delta: -1 }] }
+        result_text: "Lựa lời thoái thác sao cho vẹn cả đôi đường, không phải ai cũng làm được khéo."
+      - id: give_without_expecting_return
+        text: "Cho luôn, không cần trả"
+        effects: [{ life_karma: +5 }, { light: wealth, delta: -1 }]
+        result_text: "Xua tay bảo khỏi phải trả, người ấy sững lại một lúc rồi cúi đầu cảm ơn không dứt."
+
+  - id: found_lost_item_at_market
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      life_stage: adulthood
+      location: market
+    text: "Giữa chợ đông, cúi xuống nhặt được một túi vải ai đó đánh rơi, bên trong có chút của cải."
+    choices:
+      - id: return_to_owner
+        text: "Tìm người trả lại"
+        effects: [{ life_karma: +5 }, { flag: village_respect }]
+        result_text: "Người mất của mừng rỡ, cảm ơn không ngớt lời. Tin lành đồn xa khắp cả xóm chợ."
+      - id: keep_quietly
+        text: "Lặng lẽ giữ lấy"
+        effects: [{ life_karma: -5 }, { light: wealth, delta: +1 }]
+        result_text: "Giắt túi vải vào trong người, bước đi mà không dám ngoái lại. Của thì có thêm, nhưng lòng cứ nơm nớp."
+
+  - id: sleepless_night_listening_rain
+    pack: common_human
+    type: passive
+    tone: zen
+    weave_level: flat
+    conditions:
+      age_range: [51, 111]
+    text: "Đêm mưa rả rích ngoài hiên, giấc ngủ chẳng chịu tới. Nằm nghe từng giọt rơi, lòng tự nhiên tĩnh lại."
+    choices:
+      - id: let_it_pass
+        text: "Lặng nghe cho tới sáng"
+        effects: []
+        result_text: "Mưa tạnh lúc nào không hay, chỉ còn tiếng gà gáy xa xa báo hiệu một ngày mới."
+
+  - id: old_friend_returns_after_years
+    pack: common_human
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [66, 111]
+    character: S_wanderer
+    text: "Một người quen cũ, xa cách đã bao năm, bỗng dưng đứng trước cổng, tóc đã bạc gần hết."
+    choices:
+      - id: invite_to_stay
+        text: "Mời ở lại"
+        effects: [{ affection: S_wanderer, delta: +2 }]
+        result_text: "Hai người ngồi kể chuyện cũ tới khuya, tưởng như thời gian chưa từng trôi qua."
+      - id: see_off_early
+        text: "Tiễn về sớm"
+        effects: []
+        result_text: "Chỉ ngồi trò chuyện chốc lát rồi tiễn ra ngõ. Bóng người khuất dần, để lại chút gì bâng khuâng."
+
+  - id: quiet_dawn_only_distant_rooster
+    pack: common_human
+    type: passive
+    tone: zen
+    weave_level: flat
+    conditions:
+      age_range: [88, 111]
+    text: "Sáng sớm, cả nhà còn say giấc. Chỉ có tiếng gà gáy vọng lại từ rất xa, mọi thứ tĩnh lặng lạ thường."
+    choices:
+      - id: sit_quietly
+        text: "Ngồi lặng một mình"
+        effects: []
+        result_text: "Ngồi tựa cửa, nhìn ánh sáng loang dần trên sân. Một ngày nữa lại bắt đầu, nhẹ như hơi thở."

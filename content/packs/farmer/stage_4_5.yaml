@@ -1,0 +1,387 @@
+storylets:
+  # A. CHA MẸ GIÀ & TANG
+  - id: father_illness_care
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [51, 60]
+      flags_forbidden: [father_dead]
+    character: S_father
+    location: home
+    text: "Cha ốm liệt giường mấy hôm nay, tiếng ho khan vọng qua vách suốt đêm. Nồi cháo nguội dần trên bàn, chưa ai nỡ dọn."
+    choices:
+      - id: hire_healer
+        text: "Mời thầy lang giỏi"
+        effects: [{ light: wealth, delta: -1 }, { affection: S_father, delta: +3 }]
+        result_text: "Thầy bốc mấy thang thuốc đắng. Ba hôm sau, cha ngồi dậy được, tay run run vịn thành giường."
+      - id: care_personally
+        text: "Tự tay chăm sóc"
+        effects: [{ affection: S_father, delta: +2 }]
+        result_text: "Đêm nào cũng lay cha dậy uống nước, đắp lại chăn. Cha không nói gì, chỉ nắm tay thật chặt."
+      - id: prioritize_field
+        text: "Ưu tiên ra đồng"
+        effects: [{ light: wealth, delta: +1 }, { affection: S_father, delta: -2 }, { life_karma: -2 }]
+        result_text: "Vụ mùa không lỡ, nhưng lúc trở về, cha đã thiếp ngủ, tiếng thở đều đều, bát cháo cạnh giường còn nguyên."
+
+  - id: father_funeral
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [52, 62]
+      flags_forbidden: [father_dead]
+    character: S_father
+    props: [ancestral_altar]
+    location: home
+    text: "Cha đi vào một buổi sáng lặng gió. Nhà không ai khóc to, chỉ tiếng guốc lê chậm trên nền đất và mùi nhang chưa kịp tàn."
+    choices:
+      - id: simple_funeral
+        text: "Lo tang giản dị"
+        effects: [{ flag: father_dead }, { life_karma: +2 }]
+        result_text: "Đám tang gọn trong ba ngày, đủ lễ, không dư một đồng. Bàn thờ mới dựng còn thơm mùi gỗ."
+      - id: elaborate_funeral
+        text: "Vay mượn làm tang lớn"
+        effects: [{ flag: father_dead }, { light: wealth, delta: -1 }, { flag: village_respect }, { life_karma: -2 }]
+        result_text: "Kèn trống rình rang cả xóm kéo đến viếng. Nợ thì còn đó, nhưng ai cũng khen con có hiếu."
+
+  - id: mother_funeral
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [55, 65]
+      flags_forbidden: [mother_dead]
+    character: S_mother
+    props: [ancestral_altar]
+    location: home
+    text: "Mẹ nằm đó, gương mặt hiền như đang ngủ. Gian bếp lần đầu tắt lửa từ sáng, không ai buồn nhóm lại."
+    choices:
+      - id: full_mourning
+        text: "Ở lại thọ tang trọn đạo"
+        effects: [{ flag: mother_dead }, { light: wealth, delta: -1 }, { flag: village_respect }, { life_karma: +2 }]
+        result_text: "Trăm ngày để tang, ruộng bỏ hoang một vụ. Làng xóm nhìn vào, gật đầu không nói."
+      - id: rushed_mourning
+        text: "Lo xong sớm, về với ruộng"
+        effects: [{ flag: mother_dead }, { light: wealth, delta: +1 }, { flag: village_shame }, { life_karma: -2 }]
+        result_text: "Ba ngày là dứt tang. Ngoài đồng lúa vẫn chờ, chỉ có bát nhang trên bàn thờ là nguội lạnh hơn mọi nhà khác."
+
+  # B. CON CÁI LỚN
+  - id: child_school_field_choice
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [44, 50]
+      flags_required: [has_children]
+    location: home
+    text: "Con đứng ở cổng, tay vân vê vạt áo, xin được sang nhà thầy đồ học chữ. Ngày còn bé đứng ở cổng ấy, được vào hay bị đuổi về, giờ nhớ lại vẫn còn nguyên."
+    choices:
+      - id: let_child_study
+        text: "Cho con đi học"
+        effects: [{ light: wealth, delta: -1 }, { flag: child_went_to_school }, { life_karma: +2 }]
+        result_text: "Con ôm quyển sách mới về, mực còn dây trên ngón tay. Tối nào cũng ngồi đánh vần bên đèn dầu."
+      - id: keep_child_farming
+        text: "Giữ con ở nhà cày cấy"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Con theo ra đồng từ tờ mờ sáng, tay chai dần như tay cha mẹ. Chữ nghĩa để dành kiếp khác."
+
+  - id: daughter_marriage_choice
+    pack: farmer
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [44, 50]
+      flags_required: [has_children]
+    location: home
+    text: "Con gái đến tuổi cập kê. Nhà phú ông ngỏ ý dạm hỏi cho con trai út, sính lễ hậu hĩnh; bên kia là anh thợ mộc nghèo nhưng thật thà."
+    choices:
+      - id: marry_rich_dowry
+        text: "Nhận sính lễ nhà giàu"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Kiệu hoa rước đi rình rang. Con gái cúi đầu chào, mắt nhìn xuống suốt buổi."
+      - id: marry_honest_poor
+        text: "Gả người tử tế, nghèo"
+        effects: [{ life_karma: +5 }]
+        result_text: "Đám cưới đơn sơ, mấy mâm cỗ cây nhà lá vườn. Con gái cười, tay nắm chặt tay chồng."
+      - id: negotiate_dowry
+        text: "Thương lượng sính lễ"
+        check: { stat: charm, difficulty: 12 }
+        on_success: { effects: [{ light: wealth, delta: +1 }, { life_karma: +2 }] }
+        on_fail: { effects: [{ light: wealth, delta: -1 }, { life_karma: -2 }] }
+        result_text: "Hai bên ngồi lại trên chiếu, trà rót ba tuần mới xong chuyện sính lễ."
+
+  - id: son_leaves_village_choice
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [44, 50]
+      flags_required: [has_children]
+    location: village
+    text: "Con trai xin phép lên phủ huyện học nghề, bảo ở làng cả đời chỉ quanh quẩn mấy sào ruộng. Gói quần áo đã xếp sẵn sau cửa."
+    choices:
+      - id: allow_son_leave
+        text: "Cho con lên phủ huyện"
+        effects: [{ light: wealth, delta: -1 }, { life_karma: +2 }]
+        result_text: "Tiễn con ra đầu làng, dúi thêm nắm tiền lẻ vào tay áo. Bóng con khuất sau rặng tre mà chưa quay lưng vào."
+      - id: keep_son_home
+        text: "Giữ con nối nghiệp"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Con ở lại, sáng nào cũng ra đồng cùng cha mẹ. Đôi lúc dừng cuốc, mắt nhìn về phía con đường lên phủ."
+
+  # C. HOOK
+  - id: hook_famine_pillar
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 4
+    hook: famine
+    conditions:
+      age_range: [44, 50]
+    location: rice_field
+    text: "Mất mùa. Vựa thóc trơ đáy, cả nhà nhìn vào mình chờ một cách xoay xở. Không còn ai để dựa nữa, giờ chính mình là trụ cột."
+    choices:
+      - id: borrow_from_landlord
+        text: "Vay phú ông, chịu lãi"
+        effects: [{ flag: in_debt }, { light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Thóc vay về đủ ăn qua mùa giáp hạt. Sổ nợ nhà phú ông thêm một dòng tên mình."
+      - id: sell_land_famine
+        text: "Bán bớt ruộng"
+        effects: [{ flag: land_lost }, { light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Miếng ruộng đầu làng sang tay người khác. Đứng nhìn lần cuối, rồi quay đi không ngoảnh lại."
+      - id: eat_bran_famine
+        text: "Ăn cháo cám cầm cự"
+        effects: [{ light: health, delta: -1 }, { life_karma: +2 }]
+        result_text: "Nồi cháo cám đắng nghét, húp vội cho no bụng. Không nợ ai, không mất đất, chỉ người gầy rạc đi."
+
+  - id: hook_epidemic_choice
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 4
+    hook: epidemic
+    conditions:
+      age_range: [51, 60]
+    location: village
+    text: "Dịch bệnh lan trong xóm, nhà bên tiếng ho sốt suốt đêm. Đình làng đóng cửa, ai cũng ngại bước chân sang nhà nhau."
+    choices:
+      - id: help_sick_neighbors
+        text: "Sang giúp hàng xóm"
+        effects: [{ light: health, delta: -1 }, { life_karma: +5 }]
+        result_text: "Ngồi cạnh giường người ốm, lau trán, đút từng thìa cháo. Vài hôm sau, người cũng thấy mệt trong người."
+      - id: close_doors_epidemic
+        text: "Đóng cửa giữ nhà"
+        effects: [{ life_karma: -2 }]
+        result_text: "Cài then chặt, không ai ra vào. Nhà yên, nhưng tiếng rên bên kia vách vẫn lọt qua khe cửa."
+      - id: send_medicine
+        text: "Gửi thuốc, không vào nhà"
+        effects: [{ light: wealth, delta: -1 }, { life_karma: +2 }]
+        result_text: "Để gói thuốc trước hiên rồi lùi lại. Người trong nhà cảm ơn vọng ra, không ai bước gần ai."
+
+  - id: hook_flood_dike_defense
+    pack: farmer
+    type: skill_check
+    tone: chaos
+    weave_level: flat
+    weight: 4
+    hook: flood
+    conditions:
+      age_range: [44, 50]
+    location: dike
+    text: "Đê vỡ một đoạn giữa đêm mưa. Tiếng mõ làng gióng liên hồi, người người vác cuốc chạy ra bờ đê trong bóng tối."
+    choices:
+      - id: help_reinforce_dike
+        text: "Ra sức đắp đê"
+        check: { stat: strength, difficulty: 13 }
+        on_success: { effects: [{ life_karma: +5 }, { flag: village_respect }] }
+        on_fail: { effects: [{ light: health, delta: -1 }, { life_karma: +2 }] }
+        result_text: "Bùn đất bám đầy tay chân, mưa quất rát mặt. Đến gần sáng, đoạn đê cũng tạm giữ được."
+      - id: guard_property
+        text: "Ở nhà giữ tài sản"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: -5 }, { flag: village_shame }]
+        result_text: "Ngồi trong nhà nghe tiếng mõ xa dần. Sáng ra, cả làng nhắc tên những người đã không ra đê đêm ấy."
+
+  - id: hook_tet_reunion_midlife
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 3
+    hook: tet_festival
+    conditions:
+      age_range: [51, 65]
+    props: [ancestral_altar]
+    location: home
+    text: "Mâm cơm tất niên bày đủ đầy, khói nhang quyện trên bàn thờ. Chỉ có một chỗ ngồi vẫn để trống, không ai buồn nhắc tới."
+    choices:
+      - id: honor_ancestors_tet
+        text: "Cúng tổ tiên chu đáo"
+        effects: [{ life_karma: +2 }]
+        result_text: "Thắp ba nén nhang, khấn khẽ tên những người đã khuất. Khói bay thẳng lên mái nhà tranh."
+      - id: invite_lonely_neighbor
+        text: "Mời hàng xóm cô đơn ăn Tết"
+        effects: [{ life_karma: +5 }, { flag: village_respect }]
+        result_text: "Thêm một đôi đũa, một cái bát. Nhà đông hơn mọi năm, tiếng cười giòn hơn cả tiếng pháo."
+      - id: quiet_family_tet
+        text: "Tết giản dị trong nhà"
+        effects: [{ light: wealth, delta: +1 }]
+        result_text: "Cả nhà quây quần bên nồi bánh chưng, không mời ai, cũng chẳng đi đâu. Ấm mà hơi vắng."
+
+  # D. ĐỜI THƯỜNG & LÀNG XÓM
+  - id: communal_house_duty_choice
+    pack: farmer
+    type: choice
+    tone: noble
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [51, 65]
+    location: communal_house
+    text: "Làng cử ra lo việc chung ở đình — chia công điền, xét sưu thuế cho từng nhà. Cả xóm trông vào cách phân xử ra sao."
+    choices:
+      - id: fair_duty
+        text: "Làm tròn, công tâm"
+        effects: [{ flag: village_respect }, { life_karma: +5 }]
+        result_text: "Chia đều từng thước ruộng, không thiên vị ai. Người ra về, ai cũng gật đầu một tiếng cảm ơn."
+      - id: favor_duty
+        text: "Thiên vị người quen"
+        effects: [{ flag: village_shame }, { light: wealth, delta: +1 }, { life_karma: -5 }]
+        result_text: "Túi thêm nặng, nhưng ra ngõ bắt gặp ánh mắt dò xét của mấy nhà bị thiệt."
+      - id: decline_duty
+        text: "Từ chối, viện cớ bận"
+        effects: [{ life_karma: -2 }]
+        result_text: "Xin lỗi lý trưởng, cáo bận việc đồng. Người khác lên thay, còn mình tránh được tiếng thị phi."
+
+  - id: village_elder_old_memory
+    pack: farmer
+    type: choice
+    tone: zen
+    weave_level: flat
+    weight: 2
+    character: S_village_elder
+    location: village
+    conditions:
+      age_range: [51, 65]
+    text: "Cụ già ngồi bên gốc đa, gọi lại kể chuyện ngày còn để chỏm chạy khắp làng. Giọng cụ chậm, ngắt quãng theo hơi thở."
+    choices:
+      - id: sit_and_listen
+        text: "Ngồi nghe, ôn lại"
+        effects: [{ affection: S_village_elder, delta: +2 }, { life_karma: +2 }]
+        result_text: "Nghe cụ kể tới lúc bóng đa ngả dài. Vài chuyện tưởng đã quên, hoá ra vẫn còn nguyên trong đầu."
+      - id: excuse_and_leave
+        text: "Xin phép cáo lui"
+        effects: [{ light: wealth, delta: +1 }, { affection: S_village_elder, delta: -1 }]
+        result_text: "Cáo bận việc đồng, rảo bước đi. Sau lưng, cụ già vẫn ngồi đó, kể tiếp cho khoảng không."
+
+  - id: dike_evening_reflection
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 2
+    location: dike
+    conditions:
+      age_range: [51, 65]
+    text: "Chiều đứng trên bờ đê, gió lùa qua áo đã sờn vai. Nửa đời nhìn lại, khói bếp chiều nay quen thuộc như xưa, hay chỉ là mùi rơm cháy dở, chẳng còn phân biệt được."
+    choices:
+      - id: stand_silent
+        text: "Đứng lặng hồi lâu"
+        effects: [{ life_karma: +2 }]
+        result_text: "Nước sông trôi chậm dưới chân đê. Không nghĩ gì rõ ràng, chỉ thấy lòng nhẹ hẳn đi."
+      - id: turn_back_home
+        text: "Quay về, còn việc nhà"
+        effects: [{ life_karma: +1 }]
+        result_text: "Quay lưng bước xuống đê, bóng đổ dài trên con đường đất quen thuộc."
+
+  - id: charm_mediate_dispute
+    pack: farmer
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    location: village
+    conditions:
+      age_range: [51, 60]
+    text: "Hai nhà hàng xóm xích mích vì cái bờ ruộng lấn nhau, tiếng cãi vã vọng ra tận đường làng. Người ta tìm đến, nhờ đứng ra phân xử."
+    choices:
+      - id: mediate_dispute
+        text: "Đứng ra hoà giải"
+        check: { stat: charm, difficulty: 13 }
+        on_success: { effects: [{ flag: village_respect }, { life_karma: +5 }] }
+        on_fail: { effects: [{ flag: village_shame }, { life_karma: -2 }] }
+        result_text: "Ngồi giữa hai nhà, phân trần từng lời. Cuối buổi, bờ ruộng được cắm lại mốc, ai về nhà nấy."
+      - id: stay_out_dispute
+        text: "Mặc kệ, không dính vào"
+        effects: [{ life_karma: -2 }]
+        result_text: "Khép cửa, coi như không nghe thấy. Tiếng cãi vã ngoài kia rồi cũng tự lắng xuống."
+
+  - id: creditor_pressure_midlife
+    pack: farmer
+    type: skill_check
+    tone: dark
+    weave_level: reactive
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [44, 50]
+      flags_required: [in_debt]
+    character: S_rich_landlord
+    location: home
+    text: "Người nhà phú ông đến, giọng nhã nhặn nhưng ý đã rõ: xiết mảnh ruộng trừ nợ, hoặc bán rẻ ngay trong tuần."
+    choices:
+      - id: negotiate_debt
+        text: "Thương lượng khất nợ"
+        check: { stat: charm, difficulty: 13 }
+        on_success: { effects: [{ light: wealth, delta: -1 }, { life_karma: +2 }] }
+        on_fail: { effects: [{ flag: land_lost }, { life_karma: -5 }] }
+        result_text: "Ngồi nói chuyện phải trái rất lâu trên hiên nhà phú ông, trà nguội mấy lượt mới xong."
+      - id: sell_land_settle_debt
+        text: "Bán ruộng trả dứt nợ"
+        effects: [{ flag: land_lost }, { flag: in_debt, value: false }, { life_karma: -2 }]
+        result_text: "Ký tên vào tờ khế bán ruộng. Nợ dứt, nhưng từ nay ra đồng phải đi mượn đất người ta."
+
+  - id: bountiful_harvest_experience
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    location: rice_field
+    conditions:
+      age_range: [51, 65]
+    text: "Vụ mùa năm nay bội thu, thóc đầy bồ nhờ bao năm kinh nghiệm nhìn trời, coi đất. Trai tráng trong làng kéo sang hỏi han."
+    choices:
+      - id: share_experience
+        text: "Chia sẻ kinh nghiệm cho làng"
+        effects: [{ flag: village_respect }, { life_karma: +5 }, { reward_trait: green_thumb }]
+        result_text: "Chỉ tay ra ruộng, giảng từng con nước, từng lớp đất. Đám trai trẻ chăm chú ghi nhớ từng lời."
+      - id: keep_secret
+        text: "Giữ bí quyết riêng"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: -2 }]
+        result_text: "Cười xoà cho qua chuyện, không nói thật. Vụ sau, ruộng nhà mình vẫn tốt hơn hẳn nhà bên."
+      - id: give_thanks_quietly
+        text: "Cúng tạ ơn, không phô trương"
+        effects: [{ life_karma: +2 }]
+        result_text: "Bày mâm cúng nhỏ ngoài hiên, khấn tạ trời đất. Không khoe với ai, chỉ tự mình biết là đủ."

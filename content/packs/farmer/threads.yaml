@@ -1,0 +1,320 @@
+storylets:
+  # === THREAD 1: golden_axe (Rìu Vàng Rìu Bạc) ===
+
+  - id: axe_lost_in_stream
+    thread_id: golden_axe
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 4
+    one_time: true
+    conditions:
+      age_range: [13, 40]
+      location: stream
+    text: "Trưa nắng, tiếng rìu bổ vào thân gỗ mục vang đều trên bờ suối. Một nhát trượt tay, lưỡi rìu văng khỏi cán, chìm tõm xuống dòng nước trong veo. Nhìn xuống đáy suối lấp lánh sỏi trắng, chẳng thấy bóng dáng cây rìu đâu."
+    choices:
+      - id: dive_to_search
+        text: "Lặn xuống mò tìm"
+        effects: [{ flag: axe_lost }]
+        leads_to: river_god_appears
+        result_text: "Nước lạnh buốt tận xương, mò mãi chỉ được nắm bùn. Giữa lúc đuối sức, mặt nước bỗng gợn sóng lạ."
+      - id: sit_dazed
+        text: "Ngồi thẫn thờ bên bờ"
+        effects: [{ flag: axe_lost }]
+        leads_to: river_god_appears
+        result_text: "Ngồi thừ nhìn dòng nước trôi, lòng rối như tơ vò. Bỗng mặt suối gợn sóng, có tiếng nước động sau lưng."
+
+  - id: river_god_appears
+    thread_id: golden_axe
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: deep
+    weight: 1
+    character: S_river_god
+    props: [silver_axe]
+    conditions:
+      location: stream
+      flags_required: [axe_lost]
+    text: "Mặt nước tách làm đôi, một ông lão râu tóc bạc trắng hiện lên, tay nâng lưỡi rìu sáng chói như dát vàng, hỏi giọng trầm như tiếng nước chảy dưới đá: \"Của con phải không?\" Thấy không ai nhận, ông lão lặng lẽ lặn xuống, trồi lên lần nữa với lưỡi rìu bạc sáng lấp lánh, hỏi tiếp: \"Vậy rìu này của con chăng?\""
+    choices:
+      - id: admit_iron_axe
+        text: "Thưa, cả hai đều không phải, rìu con bằng sắt"
+        effects: [{ flag: chose_honest_axe }]
+        leads_to: honest_woodcutter_end
+        result_text: "Ông lão mỉm cười, lặn xuống rồi trồi lên với lưỡi rìu sắt cũ mòn — đúng là của mình. Nhưng bàn tay ông còn giữ thêm thứ gì đó sáng lấp lánh."
+      - id: grab_golden_axe
+        text: "Vội nhận ngay rìu vàng"
+        effects: [{ life_karma: -10 }, { flag: chose_greedy_axe }]
+        branch: greedy_woodcutter_end
+        result_text: "Tay vừa chạm lưỡi rìu, mặt ông lão thoáng sa sầm. Nước dưới chân bỗng cuộn xoáy không lành."
+      - id: grab_silver_axe
+        text: "Dạ, rìu bạc là của con"
+        effects: [{ life_karma: -5 }, { lose_item: iron_axe }, { flag: chose_greedy_axe }]
+        branch: greedy_woodcutter_end
+        result_text: "Vừa nhận lời, mặt ông lão thoáng buồn. Nước dưới chân khẽ cuộn xoáy, không còn êm như trước."
+      - id: walk_away
+        text: "Lắc đầu, bỏ về tay không"
+        effects: [{ light: wealth, delta: -1 }, { life_karma: +2 }]
+        result_text: "Không dám nhận thứ không phải của mình, quay lưng bước đi. Sau vai, tiếng nước lặng dần, không ai gọi lại."
+
+  - id: honest_woodcutter_end
+    thread_id: golden_axe
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 1
+    conditions:
+      location: village
+      flags_required: [chose_honest_axe]
+    text: "Về tới đầu làng, tay vẫn còn ôm cả rìu sắt lẫn rìu vàng ông lão dúi cho lúc chia tay. Chuyện lan nhanh hơn gió, người ta rủ nhau ra ngõ nhìn, gật gù bảo nhau đó là phúc của người thật thà."
+    choices:
+      - id: accept_the_talk
+        text: "Cúi đầu, lặng lẽ về nhà"
+        effects: [{ life_karma: +5 }, { reward_trait: honest_blade }, { gain_item: golden_axe }, { flag: village_respect }]
+        result_text: "Đêm ấy ngủ ngon, lưỡi rìu vàng dựng góc nhà, sáng lấp lánh dưới ánh trăng lọt qua liếp cửa."
+    payoff:
+      tale_title: "Rìu Vàng Rìu Bạc"
+
+  - id: greedy_woodcutter_end
+    thread_id: golden_axe
+    pack: farmer
+    type: tale_step
+    tone: dark
+    weave_level: flat
+    weight: 1
+    conditions:
+      location: stream
+      flags_required: [chose_greedy_axe]
+    text: "Mặt nước tối sầm lại như trời sập bóng mây. Bàn tay vừa nắm được rìu vàng bỗng hụt, cả cây rìu sắt cũ theo dòng xoáy cuốn mất luôn xuống đáy suối."
+    choices:
+      - id: dive_again
+        text: "Liều lặn xuống tự mò"
+        check: { stat: strength, difficulty: 15 }
+        on_success:
+          effects: [{ light: wealth, delta: -1 }]
+          result_text: "Ngộp thở tới hoa mắt, cuối cùng cũng vớt được lưỡi rìu sắt cũ. Về tay không thêm gì, nhưng ít ra còn cái để đốn củi."
+        on_fail:
+          effects: [{ stat: strength, delta: -2 }]
+          result_text: "Sặc nước liên hồi, suýt nữa chìm luôn giữa dòng. Người ta kéo lên được thì đã tím tái, tay trắng hoàn trắng."
+      - id: accept_loss
+        text: "Đứng lặng, không dám liều"
+        effects: [{ light: wealth, delta: -1 }]
+        result_text: "Nhìn dòng nước cuốn mất cả rìu lẫn của, đứng chôn chân hồi lâu mới quay gót. Về nhà tay không, lòng nặng hơn cả lúc ra đi."
+    payoff:
+      tale_title: "Rìu Vàng Rìu Bạc"
+
+  # === THREAD 2: golden_starfruit (Ăn Khế Trả Vàng) ===
+
+  - id: starfruit_tree_inherited
+    thread_id: golden_starfruit
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 4
+    one_time: true
+    props: [starfruit_tree]
+    conditions:
+      age_range: [22, 55]
+      location: garden
+    text: "Ngày chia gia tài, anh em tranh nhau ruộng tốt nhà ngói, phần mình chỉ còn túp lều tranh với mảnh vườn con. Giữa vườn độc một cây khế đã già, quả sai lúc lỉu chẳng ai buồn ngó tới."
+    choices:
+      - id: accept_quietly
+        text: "Lặng lẽ nhận phần thiệt"
+        effects: [{ flag: starfruit_inherited }]
+        leads_to: great_bird_eats_fruit
+        result_text: "Dọn về túp lều, ngày ngày ra vào chỉ có bóng cây khế theo cùng. Vắng vẻ nhưng cũng yên."
+      - id: move_out_silently
+        text: "Ngậm ngùi dọn ra riêng"
+        effects: [{ flag: starfruit_inherited }]
+        leads_to: great_bird_eats_fruit
+        result_text: "Gánh mấy thứ lặt vặt ra khỏi nhà cũ, không một lời oán trách. Vườn khế đón người mới bằng bóng mát im lìm."
+
+  - id: great_bird_eats_fruit
+    thread_id: golden_starfruit
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 1
+    character: S_great_bird
+    props: [starfruit_tree]
+    conditions:
+      location: garden
+      flags_required: [starfruit_inherited]
+    text: "Mờ sáng nào cũng vậy, một con chim lạ sải cánh rộng lượn xuống đậu trên cành khế, mổ ăn từng quả chín mọng rồi bay đi, để lại cây khế xơ xác dần từng ngày."
+    choices:
+      - id: complain_to_bird
+        text: "Than thở với chim"
+        effects: [{ flag: complained_to_bird }]
+        leads_to: bird_promise_gold
+        result_text: "Đứng dưới gốc khế, buông một câu than nhẹ. Con chim ngừng mổ, nghiêng đầu nhìn xuống như đang lắng nghe."
+      - id: chase_bird_away
+        text: "Xua đuổi chim đi"
+        effects: []
+        result_text: "Chim vỗ cánh bay mất hút vào mây, từ đó không thấy quay lại nữa. Cây khế đứng trơ, quả chín rụng đầy gốc chẳng ai buồn nhặt."
+
+  - id: bird_promise_gold
+    thread_id: golden_starfruit
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 1
+    character: S_great_bird
+    conditions:
+      location: garden
+      flags_required: [complained_to_bird]
+    text: "Con chim cất giọng người, chậm rãi như đang dặn dò: \"Ăn một quả trả một cục vàng, may túi ba gang, mang ra mà đựng.\" Rồi vỗ cánh bay thẳng về phía biển xa."
+    choices:
+      - id: sew_three_span_bag
+        text: "May đúng túi ba gang"
+        effects: [{ gain_item: three_span_bag }, { flag: made_three_span_bag }]
+        leads_to: island_three_span_bag
+        result_text: "Đường kim mũi chỉ cẩn thận, túi vừa đúng ba gang tay, không hơn không kém."
+      - id: sew_oversized_bag
+        text: "May túi to gấp ba lần"
+        effects: [{ gain_item: oversized_bag }, { flag: made_oversized_bag }]
+        leads_to: island_oversized_bag
+        result_text: "Nghĩ túi to thì đựng được nhiều, cặm cụi may thêm mấy đường, túi phồng to gấp mấy lần lời chim dặn."
+
+  - id: island_three_span_bag
+    thread_id: golden_starfruit
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 1
+    conditions:
+      location: garden
+      flags_required: [made_three_span_bag]
+    text: "Chim cõng ra hòn đảo giữa biển, nơi vàng bạc châu báu chất óng ánh dưới nắng. Chỉ lấy vừa đầy túi ba gang rồi trở về, không tham thêm một hạt."
+    choices:
+      - id: return_home_content
+        text: "Trở về, sống yên ấm"
+        effects: [{ light: wealth, delta: +1 }, { life_karma: +5 }, { reward_trait: contentment }]
+        result_text: "Từ đó nhà cửa khang trang hơn, nhưng bữa cơm vẫn đơn sơ như cũ, chỉ lòng người là nhẹ nhõm."
+    payoff:
+      tale_title: "Ăn Khế Trả Vàng"
+
+  - id: island_oversized_bag
+    thread_id: golden_starfruit
+    pack: farmer
+    type: tale_step
+    tone: dark
+    weave_level: flat
+    weight: 1
+    conditions:
+      location: garden
+      flags_required: [made_oversized_bag]
+    text: "Trên đảo vàng chất đầy, xúc mãi không thấy đủ, túi to gấp ba cứ thế nhét cho căng. Ra tới giữa biển, đôi cánh chim bắt đầu chao đảo dưới sức nặng oằn xuống."
+    choices:
+      - id: grab_the_wing
+        text: "Bám chặt lấy cánh chim"
+        check: { stat: strength, difficulty: 14 }
+        on_success:
+          effects: [{ lose_item: oversized_bag }, { life_karma: -5 }]
+          result_text: "Tay níu chặt lông cánh, túi vàng tuột rơi xuống sóng mất hút. Người còn nguyên, chỉ trắng tay trở lại."
+        on_fail:
+          effects: [{ light: health, delta: -2 }, { life_karma: -5 }]
+          result_text: "Sức đuối, buông tay rơi thẳng xuống biển. May sao sóng đánh dạt vào bãi sông làng, sống sót mà chẳng còn gì trong tay."
+    payoff:
+      tale_title: "Ăn Khế Trả Vàng"
+
+  # === THREAD 3: tet_neu_pole (Sự Tích Cây Nêu Ngày Tết) ===
+
+  - id: village_needs_neu
+    thread_id: tet_neu_pole
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    one_time: true
+    hook: tet_festival
+    conditions:
+      location: communal_house
+      age_range: [22, 60]
+    text: "Giáp Tết, sân đình họp bàn chuyện dựng cây nêu như lệ làng bao đời. Năm nay mùa màng thất bát, ai nấy đều ngại ngần, không mấy người muốn nhận việc lo liệu."
+    choices:
+      - id: volunteer_for_neu
+        text: "Đứng ra nhận việc lo"
+        effects: [{ flag: volunteered_neu }]
+        leads_to: cutting_the_bamboo
+        result_text: "Giữa tiếng xì xào, giơ tay nhận lấy phần việc. Mấy cụ già gật đầu, ánh mắt có chút nhẹ nhõm."
+      - id: let_others_handle
+        text: "Để người khác lo liệu"
+        effects: []
+        result_text: "Rụt rè lùi lại phía sau, để phần việc rơi vào tay người khác. Sân đình tan họp, lòng vẫn thấy áy náy."
+
+  - id: cutting_the_bamboo
+    thread_id: tet_neu_pole
+    pack: farmer
+    type: tale_step
+    tone: peaceful
+    weave_level: flat
+    weight: 1
+    conditions:
+      location: village
+      flags_required: [volunteered_neu]
+    text: "Lên rừng từ sớm, len lỏi giữa những khóm tre già tìm cây thẳng nhất, ngọn còn nguyên lá để buộc dấu hiệu theo đúng lệ. Tay rìu chặt gốc, tre đổ rầm một tiếng giữa rừng vắng."
+    choices:
+      - id: choose_the_bamboo
+        text: "Chọn tre dựng nêu"
+        check: { stat: strength, difficulty: 11 }
+        on_success:
+          effects: [{ flag: bamboo_cut }]
+          leads_to: raising_neu_pole
+          result_text: "Cây tre chọn được thẳng tắp, ngọn lá còn xanh mướt, vác về làng ai cũng khen khéo chọn."
+        on_fail:
+          effects: [{ flag: bamboo_cut }, { stat: strength, delta: -1 }]
+          leads_to: raising_neu_pole
+          result_text: "Loay hoay mãi mới hạ được cây tre hơi cong, vác về mà vai ê ẩm, bụng thầm tiếc giá chọn kỹ hơn."
+
+  - id: raising_neu_pole
+    thread_id: tet_neu_pole
+    pack: farmer
+    type: tale_step
+    tone: noble
+    weave_level: reactive
+    weight: 1
+    character: S_village_elder
+    props: [neu_pole]
+    conditions:
+      location: communal_house
+      flags_required: [bamboo_cut]
+    text: "Chiều ba mươi Tết, cả làng xúm ra sân đình dựng nêu. Cây tre được dựng thẳng giữa sân, ngọn vươn cao đón gió, chỉ còn chờ thêm những thứ treo lên cho đủ lệ."
+    choices:
+      - id: hang_clay_bells
+        text: "Treo thêm khánh đất"
+        effects: [{ flag: neu_raised }, { affection: S_village_elder, delta: +2 }]
+        leads_to: neu_guards_the_tet
+        result_text: "Mấy chiếc khánh đất nung va vào nhau kêu leng keng trong gió. Cụ già đứng cạnh gật gù, ánh mắt hài lòng."
+      - id: keep_it_simple
+        text: "Chỉ dựng đơn sơ"
+        effects: [{ flag: neu_raised }]
+        leads_to: neu_guards_the_tet
+        result_text: "Cây nêu đứng trơ giữa sân, không treo thêm gì. Giản dị nhưng vẫn đủ đầy ý nghĩa của lệ làng."
+
+  - id: neu_guards_the_tet
+    thread_id: tet_neu_pole
+    pack: farmer
+    type: tale_step
+    tone: noble
+    weave_level: flat
+    weight: 1
+    props: [neu_pole]
+    conditions:
+      location: communal_house
+      flags_required: [neu_raised]
+    text: "Sáng mồng một, sân đình vắng lặng bình yên. Bóng cây nêu đổ dài trên nền đất, gió sớm lay nhẹ mấy tàu lá còn vương trên ngọn, cả làng thức dậy trong yên ả hiếm hoi. Người già bảo bóng nêu ngả tới đâu, đất lành theo tới đó, tà ma chẳng dám bén mảng."
+    choices:
+      - id: watch_the_pole
+        text: "Đứng nhìn bóng nêu"
+        effects: [{ life_karma: +5 }, { reward_trait: neu_guardian }, { flag: village_respect }]
+        result_text: "Nhìn bóng nêu đổ dài, lòng thấy nhẹ tênh. Năm khó khăn rồi cũng qua, làng vẫn còn nguyên đó."
+    payoff:
+      tale_title: "Sự Tích Cây Nêu Ngày Tết"

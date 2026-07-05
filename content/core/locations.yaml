@@ -1,0 +1,14 @@
+# LOCATIONS registry — CORE sở hữu (doc 05 §3.2).
+locations:
+  - { loc_id: home,           region: plains,    name: "nhà" }
+  - { loc_id: village,        region: plains,    name: "làng" }
+  - { loc_id: rice_field,     region: plains,    name: "đồng" }
+  - { loc_id: river,          region: plains,    name: "sông" }
+  - { loc_id: stream,         region: highlands, name: "suối", thread_id: golden_axe }
+  - { loc_id: market,         region: plains,    name: "chợ" }
+  - { loc_id: communal_house, region: plains,    name: "đình làng" }
+  - { loc_id: pagoda,         region: plains,    name: "chùa" }
+  - { loc_id: mountain,       region: highlands, name: "rừng núi" }
+  - { loc_id: garden,         region: plains,    name: "vườn nhà", thread_id: golden_starfruit }
+  - { loc_id: dike,           region: plains,    name: "bờ đê" }
+  - { loc_id: district_town,  region: plains,    name: "phủ huyện" }

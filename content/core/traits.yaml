@@ -1,0 +1,12 @@
+# TRAITS registry — CORE sở hữu (doc 05 §3.9). reward_trait chỉ được trỏ vào đây.
+traits:
+  - { trait_id: honest_blade,   name: "Lưỡi Rìu Thật",  source: tale_reward, rule: "mở lựa chọn 'người thật thà cả vùng biết' ở các lá buôn bán/quan hệ" }
+  - { trait_id: contentment,    name: "Tri Túc",        source: tale_reward, rule: "lá tham lam giảm weight; +điểm thanh tĩnh khi tính life_score" }
+  - { trait_id: neu_guardian,   name: "Giữ Nêu",        source: tale_reward, rule: "Tết luôn an lành: hook tet_festival không ra biến cố xấu" }
+  - { trait_id: iron_will,      name: "Gan Lì",         source: hidden,      rule: "check strength được reroll 1 lần mỗi stage" }
+  - { trait_id: soft_heart,     name: "Mềm Lòng",       source: hidden,      rule: "gate lá thương người; khó từ chối lá xin giúp" }
+  - { trait_id: sharp_tongue,   name: "Miệng Sắc",      source: hidden,      rule: "mở lựa chọn đối đáp; dễ gây thù vặt" }
+  - { trait_id: village_hero,   name: "Người Làng Nhớ", source: tale_reward, rule: "slot động ưu tiên soul affection cao; +fame khi tính điểm" }
+  - { trait_id: quiet_grief,    name: "Nỗi Lặng",       source: hidden,      rule: "gate lá hồi tưởng ở twilight; văn đổi vị trầm" }
+  - { trait_id: green_thumb,    name: "Tay Trồng Mát",  source: tale_reward, rule: "lá mùa màng thất bát nhẹ đi một bậc" }
+  - { trait_id: debt_shadow,    name: "Bóng Nợ",        source: hidden,      rule: "oan gia tới sớm hơn một stage" }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tale Maker — Game Đầu Thai</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Tale Maker <span class="sub">soạn lá truyện — game đầu thai</span></div>
+    <div class="spacer"></div>
+    <span id="saveStatus" class="save-status">—</span>
+    <button class="btn" id="btnExport">Xuất JSON</button>
+    <button class="btn" id="btnImport">Nhập JSON</button>
+    <input type="file" id="fileInput" accept="application/json" hidden />
+    <button class="btn" id="btnPlay" disabled title="Phase 2 — chơi thử 1 kiếp">▶ Chơi thử</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="storylets">Lá truyện</div>
+    <div class="tab" data-tab="threads">Tale Thread</div>
+    <div class="tab" data-tab="souls">Nhân vật</div>
+    <div class="tab" data-tab="locations">Địa điểm</div>
+    <div class="tab" data-tab="objects">Vật phẩm</div>
+    <div class="tab" data-tab="loadout">Loadout</div>
+  </div>
+
+  <!-- TAB: Lá truyện -->
+  <div class="view active" id="view-storylets">
+    <div class="split">
+      <div class="pane-left">
+        <div class="filters">
+          <input type="search" id="fSearch" placeholder="Tìm theo id hoặc văn…" />
+          <select id="fThanPhan"></select>
+          <select id="fTong"></select>
+          <select id="fMucDet"></select>
+          <select id="fTrangThai"></select>
+        </div>
+        <div class="list" id="slList"></div>
+        <div class="list-add"><button class="btn primary" id="btnNewSl" style="width:100%">+ Lá mới</button></div>
+      </div>
+      <div class="pane-right" id="slEditor">
+        <div class="empty">Chọn một lá bên trái, hoặc tạo lá mới.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Tale Thread -->
+  <div class="view" id="view-threads">
+    <div class="split">
+      <div class="pane-left">
+        <div class="list" id="thList"></div>
+        <div class="list-add"><button class="btn primary" id="btnNewTh" style="width:100%">+ Thread mới</button></div>
+      </div>
+      <div class="pane-right" id="thEditor">
+        <div class="empty">Chọn một Tale Thread, hoặc tạo mới.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: entities -->
+  <div class="view" id="view-souls"><div class="entity-block" id="ent-souls"></div></div>
+  <div class="view" id="view-locations"><div class="entity-block" id="ent-locations"></div></div>
+  <div class="view" id="view-objects"><div class="entity-block" id="ent-objects"></div></div>
+  <div class="view" id="view-loadout"><div class="entity-block" id="ent-loadout"></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

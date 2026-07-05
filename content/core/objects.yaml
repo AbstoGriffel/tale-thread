@@ -1,0 +1,17 @@
+# OBJECTS registry — CORE sở hữu (doc 05 §3.3).
+objects:
+  - { obj_id: iron_axe,        kind: tool,       name: "rìu sắt" }
+  - { obj_id: golden_axe,      kind: treasure,   name: "rìu vàng", thread_id: golden_axe }
+  - { obj_id: silver_axe,      kind: treasure,   name: "rìu bạc", thread_id: golden_axe }
+  - { obj_id: starfruit_tree,  kind: tale_prop,  name: "cây khế", thread_id: golden_starfruit }
+  - { obj_id: three_span_bag,  kind: tale_prop,  name: "túi ba gang", thread_id: golden_starfruit }
+  - { obj_id: oversized_bag,   kind: tale_prop,  name: "túi to quá cỡ", thread_id: golden_starfruit }
+  - { obj_id: neu_pole,        kind: tale_prop,  name: "cây nêu", thread_id: tet_neu_pole }
+  - { obj_id: buffalo,         kind: tool,       name: "con trâu" }
+  - { obj_id: plow,            kind: tool,       name: "cái cày" }
+  - { obj_id: old_hairpin,     kind: soul_bound, name: "cây trâm cũ" }
+  - { obj_id: worn_ao_dai,     kind: soul_bound, name: "tà áo sờn" }
+  - { obj_id: rice_seed_jar,   kind: tool,       name: "hũ thóc giống" }
+  - { obj_id: ancestral_altar, kind: tale_prop,  name: "bàn thờ tổ tiên" }
+  - { obj_id: bamboo_flute,    kind: soul_bound, name: "cây sáo trúc" }
+  - { obj_id: land_deed,       kind: treasure,   name: "văn tự ruộng" }

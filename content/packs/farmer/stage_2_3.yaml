@@ -1,0 +1,380 @@
+storylets:
+  # ===== A. HÔN NHÂN & GIA ĐÌNH (one_time) =====
+
+  - id: wedding_day
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 5
+    one_time: true
+    conditions:
+      life_stage: adulthood
+      age_range: [22, 28]
+      marital: single
+    character: S_neighbor_girl
+    text: "Ngày cưới đã định. Mẹ ưng mối bà mối dẫn tới, nhà cửa đàng hoàng, nhưng lòng vẫn còn vương một bóng hình quen từ thuở bé chăn trâu cắt cỏ."
+    choices:
+      - id: marry_matchmade
+        text: "Theo lời mai mối"
+        effects: [{ set: marital, value: married }, { flag: married }, { light: wealth, delta: +1 }]
+        result_text: "Kiệu hoa qua cổng, hai họ vái nhau, pháo nổ ran đầu ngõ."
+      - id: marry_for_love
+        text: "Cưới người mình thương"
+        effects: [{ set: marital, value: married }, { flag: married }, { affection: S_neighbor_girl, delta: +3 }, { light: wealth, delta: -1 }]
+        result_text: "Đám cưới nhỏ, chẳng ai chúc tụng linh đình, chỉ có tay nắm tay dưới giàn trầu, cả hai đều cười."
+
+  - id: first_child
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 4
+    one_time: true
+    conditions:
+      flags_required: [married]
+      life_stage: adulthood
+    text: "Tiếng khóc đầu tiên vang trong nhà. Bà đỡ đặt đứa bé đỏ hỏn vào tay, còn chưa kịp định thần đã thấy mắt mình cay."
+    choices:
+      - id: name_by_tradition
+        text: "Xin thầy đồ đặt tên"
+        effects: [{ flag: has_children }, { affection: S_teacher, delta: +1 }, { light: wealth, delta: -1 }]
+        result_text: "Thầy đồ chấm mực, viết tên con lên giấy đỏ. Cả nhà chắp tay vái ba vái, lòng nhẹ hẳn."
+      - id: name_by_heart
+        text: "Tự đặt tên ở nhà"
+        effects: [{ flag: has_children }, { life_karma: +2 }]
+        result_text: "Không cầu kỳ lễ nghi, chỉ có tiếng ru À ơi bên nôi tre. Cái tên gọi lên nghe đã thấy thân."
+
+  - id: bride_going_to_husband_home
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: reactive
+    weight: 4
+    one_time: true
+    conditions:
+      origin: { sex: female }
+      age_range: [22, 26]
+      marital: married
+    character: S_mother
+    text: "Ngày về nhà chồng, mẹ gói cho nắm cơm nếp, dặn đi dặn lại những điều đã dặn từ thuở bé. Cổng nhà xưa khép lại sau lưng."
+    choices:
+      - id: look_back_once
+        text: "Ngoái nhìn lần cuối"
+        effects: [{ affection: S_mother, delta: +2 }]
+        result_text: "Mẹ vẫn đứng đó, dáng nhỏ dần sau rặng tre. Nàng bước đi mà tay áo còn ươn ướt."
+      - id: walk_without_looking
+        text: "Bước đi không ngoái lại"
+        effects: [{ affection: S_mother, delta: -1 }]
+        result_text: "Sợ ngoái lại sẽ không bước nổi nữa, nàng cắm cúi đi thẳng. Sau lưng, mẹ lặng lẽ quay vào."
+
+  # ===== B. KINH TẾ =====
+
+  - id: borrow_rice_landlord
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 4
+    conditions:
+      life_stage: adulthood
+      wealth: poor
+    character: S_rich_landlord
+    text: "Vựa thóc nhà đã cạn, mùa giáp hạt còn xa. Phú ông ngồi trên sập gỗ, giọng thong thả như đã biết trước câu trả lời."
+    choices:
+      - id: borrow_grain
+        text: "Vay thóc, chịu lãi"
+        effects: [{ flag: in_debt }, { light: wealth, delta: +1 }]
+        result_text: "Bao thóc được khiêng về, nhẹ cả nhà nhưng nặng cả lòng. Sổ nợ đã ghi tên."
+      - id: endure_hunger
+        text: "Nhịn đói, không vay"
+        effects: [{ light: health, delta: -1 }]
+        result_text: "Bữa cơm độn thêm khoai sắn, bụng réo giữa đêm. Nhưng chưa nợ ai một hạt thóc nào."
+
+  - id: debt_collection_day
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: reactive
+    weight: 4
+    conditions:
+      flags_required: [in_debt]
+      life_stage: adulthood
+    character: S_rich_landlord
+    text: "Người của phú ông đến gõ cửa, tay cầm cuốn sổ nợ đã ố vàng. Hạn trả tới rồi, mà lúa trong bồ chẳng còn được bao."
+    choices:
+      - id: pay_off_debt
+        text: "Bán của trả nợ"
+        effects: [{ flag: in_debt, value: false }, { light: wealth, delta: -1 }]
+        result_text: "Món đồ quý trong nhà đội nón ra đi. Sổ nợ được gạch tên, nhẹ hẳn một gánh trên vai."
+      - id: refuse_and_resist
+        text: "Cãi lại, không trả"
+        effects: [{ flag: in_debt, value: false }, { flag: land_lost }, { life_karma: -5 }]
+        result_text: "Người của phú ông cắm cọc ngay bờ ruộng. Đất ông cha để lại giờ đã sang tên người khác."
+
+  - id: buy_own_land_and_buffalo
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 4
+    one_time: true
+    conditions:
+      life_stage: adulthood
+      age_range: [30, 43]
+      wealth: [enough, rich]
+    props: [buffalo]
+    text: "Bao năm dành dụm, cuối cùng cũng đủ tiền tậu mảnh ruộng ngoài bãi và một con trâu cái khỏe. Đất đứng tên mình, không còn phải mượn của ai."
+    choices:
+      - id: buy_land_now
+        text: "Tậu ruộng, mua trâu"
+        effects: [{ flag: own_land }, { gain_item: buffalo }, { light: wealth, delta: -1 }]
+        result_text: "Con trâu buộc dưới gốc đa, thở phì phò yên ổn. Đứng giữa ruộng của chính mình, thấy đất dưới chân chắc hẳn."
+      - id: save_more_first
+        text: "Để dành thêm, chưa vội"
+        effects: [{ light: wealth, delta: +1 }]
+        result_text: "Tiền vẫn cất kỹ trong ống tre chôn góc vườn. Chậm một mùa, nhưng chắc dạ hơn."
+
+  - id: market_day_trading
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      life_stage: adulthood
+      location: market
+    character: S_tea_seller
+    text: "Chợ phiên đông người, thúng mẹt bày la liệt. Bà hàng nước rủ ngồi buôn chung một góc, chuyện làng chuyện nước rôm rả."
+    choices:
+      - id: trade_honestly
+        text: "Bán đúng giá"
+        effects: [{ affection: S_tea_seller, delta: +2 }]
+        result_text: "Hàng bán chậm nhưng khách quen dần đông. Bà hàng nước cười, hẹn phiên sau lại ngồi cạnh."
+      - id: haggle_hard
+        text: "Nói thách, mặc cả"
+        effects: [{ light: wealth, delta: +1 }, { affection: S_tea_seller, delta: -1 }]
+        result_text: "Thúng hàng vơi nhanh, tiền giắt lưng rủng rỉnh. Bà hàng nước liếc sang, không nói gì thêm."
+
+  # ===== C. HOOK — famine / war_draft / tax_collector =====
+
+  - id: famine_sell_belongings
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: flat
+    weight: 4
+    hook: famine
+    conditions:
+      life_stage: adulthood
+    props: [old_hairpin]
+    text: "Mùa này lúa cháy khô ngoài đồng, cả làng nháo nhác. Trong nhà chẳng còn gì đáng giá ngoài vài món đồ cũ giữ làm kỷ vật."
+    choices:
+      - id: sell_heirloom
+        text: "Bán đồ gia truyền"
+        effects: [{ lose_item: old_hairpin }, { light: wealth, delta: +1 }]
+        result_text: "Món đồ mẹ để lại đổi được mấy đấu gạo. Cầm tiền trong tay mà lòng trống hoác."
+      - id: keep_and_starve
+        text: "Giữ lại, ăn cháo cám"
+        effects: [{ light: health, delta: -1 }]
+        result_text: "Nồi cháo cám loãng đến soi thấy đáy. Món đồ cũ vẫn nằm yên trong hòm, chưa đành lòng bán."
+
+  - id: famine_borrow_from_landlord
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 4
+    hook: famine
+    conditions:
+      life_stage: adulthood
+    character: S_rich_landlord
+    text: "Nhà hết gạo, con nhỏ đói khóc ngặt nghẽo suốt đêm. Phú ông vẫn còn thóc trong kho, chỉ chờ người đến vay với lãi cắt cổ."
+    choices:
+      - id: borrow_at_high_interest
+        text: "Vay thóc lãi nặng"
+        effects: [{ flag: in_debt }, { light: wealth, delta: +1 }]
+        result_text: "Con đã có cháo ăn, nhưng món nợ mới lại chồng lên món nợ cũ. Ngủ không yên giấc."
+      - id: refuse_and_share_village
+        text: "Nhịn, san sẻ hàng xóm"
+        effects: [{ life_karma: +5 }, { light: wealth, delta: -1 }]
+        result_text: "Nhà nào cũng đói như nhà nào, nhưng vẫn chia nhau nắm gạo cuối. Bụng lép mà lòng ấm."
+
+  - id: war_draft_letter
+    pack: farmer
+    type: choice
+    tone: chaos
+    weave_level: flat
+    weight: 4
+    hook: war_draft
+    conditions:
+      life_stage: adulthood
+      age_range: [22, 35]
+    text: "Trống làng nổi liên hồi, lính về tận cổng đọc tên trai tráng phải sung quân. Em trai còn nhỏ dại, chưa vợ con, tên lại xướng lên đầu tiên."
+    choices:
+      - id: go_instead_of_brother
+        text: "Đi lính thay em"
+        effects: [{ life_karma: +5 }, { affection: S_mother, delta: +2 }, { light: health, delta: -1 }]
+        result_text: "Gói ba lô lên vai, ngoảnh lại thấy mẹ đứng khóc ở đầu ngõ. Em trai đứng chết trân, không nói được câu nào."
+      - id: let_brother_go
+        text: "Để em trai tự lo"
+        effects: [{ life_karma: -5 }, { light: wealth, delta: +1 }]
+        result_text: "Em trai lầm lũi xếp áo quần vào bọc vải. Nhà vẫn còn người ở lại cày cấy, nhưng bữa cơm sau đó chẳng ai nói với ai lời nào."
+
+  - id: war_draft_ransom
+    pack: farmer
+    type: choice
+    tone: chaos
+    weave_level: flat
+    weight: 3
+    hook: war_draft
+    conditions:
+      life_stage: adulthood
+      age_range: [22, 35]
+    character: S_official
+    text: "Quan sai ghé qua, nói khéo rằng có thể gạch tên khỏi danh sách lính, miễn là biết điều một chút với quan trên."
+    choices:
+      - id: pay_ransom_to_official
+        text: "Nộp tiền chuộc lính"
+        effects: [{ light: wealth, delta: -1 }]
+        result_text: "Tiền trao tay dưới gốc đa, không ai nhìn thấy. Tên được gạch khỏi sổ, nhưng túi tiền cũng vơi hẳn."
+      - id: flee_to_mountain
+        text: "Trốn lên rừng núi"
+        effects: [{ flag: village_shame }, { light: health, delta: -1 }]
+        result_text: "Mấy đêm liền ngủ hang đá, ăn củ mài cầm hơi. Người làng xì xào, có kẻ gọi là hèn nhát."
+
+  - id: tax_collector_visit
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 4
+    hook: tax_collector
+    conditions:
+      life_stage: adulthood
+    character: S_official
+    text: "Đến kỳ sưu thuế, quan sai đến từng nhà thu tiền. Sổ sách trong tay, giọng lạnh tanh như tiền đồng va vào nhau."
+    choices:
+      - id: pay_in_full
+        text: "Nộp sạch, không thiếu"
+        effects: [{ light: wealth, delta: -1 }, { flag: village_respect }]
+        result_text: "Đồng bạc cuối cùng cũng đã trao tay. Quan sai gật đầu, ghi vào sổ rồi bước sang nhà khác."
+      - id: ask_for_delay
+        text: "Xin khất vài hôm"
+        effects: [{ affection: S_official, delta: -1 }]
+        result_text: "Quan sai nheo mắt, gõ bút xuống sổ đánh cạch. Vài hôm nữa, chắc lại phải nghe câu này lần nữa."
+
+  - id: tax_collector_dispute
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 3
+    hook: tax_collector
+    conditions:
+      life_stage: adulthood
+    character: S_official
+    text: "Sổ thuế năm nay tăng vô lý, nhiều hơn hẳn mọi năm. Hàng xóm xì xào, có người đã lên tiếng cãi lại quan sai ngay giữa sân đình."
+    choices:
+      - id: argue_the_amount
+        text: "Cãi lý với quan sai"
+        effects: [{ life_karma: +2 }, { flag: village_respect }, { affection: S_official, delta: -2 }]
+        result_text: "Cả sân đình im phăng phắc nghe từng lời đối đáp. Quan sai tức tối nhưng đành hạ mức thuế xuống."
+      - id: submit_quietly
+        text: "Im lặng nộp cho xong"
+        effects: [{ light: wealth, delta: -1 }]
+        result_text: "Tiền trao ra, không một lời phản kháng. Về tới nhà mới dám thở dài một tiếng thật dài."
+
+  # ===== D. ĐỜI THƯỜNG =====
+
+  - id: quiet_evening_by_hearth
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 3
+    conditions:
+      life_stage: adulthood
+    text: "Bếp lửa tí tách cháy, khói lam bay là là mái tranh. Ngoài sân, trăng lên soi rõ luống rau mới xới, cả nhà chẳng ai nói câu nào, chỉ ngồi nghe lửa reo."
+
+  - id: rival_harvest_contest
+    pack: farmer
+    type: choice
+    tone: dark
+    weave_level: flat
+    weight: 3
+    conditions:
+      life_stage: adulthood
+    character: S_rival
+    text: "Mùa gặt năm nay, ruộng nhà bên trĩu bông hơn hẳn. Người ta đồn ầm cả xóm, ai cũng chờ xem năm nay nhà nào hơn nhà nào."
+    choices:
+      - id: work_harder_quietly
+        text: "Cắm cúi làm, không so"
+        effects: [{ stat: strength, delta: +1 }, { light: health, delta: -1 }]
+        result_text: "Lưng còng cả ngày ngoài đồng, chẳng buồn ngó sang ruộng bên. Tối về, tay chân rã rời nhưng lòng nhẹ tênh."
+      - id: challenge_openly
+        text: "Thách đấu ra mặt"
+        effects: [{ life_karma: -2 }, { affection: S_rival, delta: -2 }, { light: wealth, delta: +1 }]
+        result_text: "Hai nhà gặt đua từng buổi, cả xóm ra xem như hội. Thóc về đầy sân, nhưng từ đó gặp nhau chẳng buồn chào."
+
+  - id: river_rescue
+    pack: farmer
+    type: skill_check
+    tone: chaos
+    weave_level: flat
+    weight: 4
+    one_time: true
+    conditions:
+      life_stage: adulthood
+      location: river
+    text: "Tiếng kêu cứu vang lên từ khúc sông chảy xiết. Một người đang chới với, tay quờ quạng giữa dòng nước đục ngầu."
+    choices:
+      - id: jump_in_to_save
+        text: "Nhảy xuống cứu người"
+        check: { stat: strength, difficulty: 13 }
+        on_success: { effects: [{ life_karma: +5 }, { reward_trait: village_hero }] }
+        on_fail: { effects: [{ light: health, delta: -1 }, { life_karma: +2 }] }
+        result_text: "Nước cuốn phăng cả hai xuống hạ lưu, tay chân bám víu vào bất cứ thứ gì chạm được. Trên bờ, người làng hò hét inh ỏi."
+      - id: call_for_help
+        text: "Hô hoán gọi người"
+        effects: [{ life_karma: +1 }]
+        result_text: "Tiếng hô vang khắp bờ sông, người làng chạy tới kịp lúc kéo nạn nhân lên. Ai nấy thở phào, ướt sũng mà mừng."
+
+  - id: writing_petition_for_neighbor
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 3
+    conditions:
+      flags_required: [can_read]
+      life_stage: adulthood
+    text: "Hàng xóm cầm tờ đơn nhàu nát tới nhờ, giọng ngập ngừng: cả xóm chẳng ai biết chữ, chỉ trông cậy vào người biết đọc biết viết."
+    choices:
+      - id: write_the_petition
+        text: "Viết giúp lá đơn"
+        effects: [{ flag: village_respect }, { life_karma: +3 }]
+        result_text: "Nét chữ nắn nót trên tờ đơn, hàng xóm cảm ơn rối rít. Từ hôm đó, ai có việc giấy tờ cũng tìm tới hỏi."
+      - id: decline_too_busy
+        text: "Từ chối, bận việc đồng"
+        effects: [{ light: wealth, delta: +1 }]
+        result_text: "Hàng xóm gật đầu, lặng lẽ ôm tờ đơn đi tìm người khác. Ruộng đồng thì xong việc, nhưng trong bụng vẫn thấy áy náy."
+
+  - id: rare_day_off
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      life_stage: adulthood
+    text: "Hiếm hoi có ngày không phải ra đồng. Trời trong, gió nhẹ, cả người lẫn trâu đều được nghỉ ngơi một hôm."
+    choices:
+      - id: visit_pagoda
+        text: "Lên chùa cầu an"
+        effects: [{ light: health, delta: +1 }, { life_karma: +2 }]
+        result_text: "Khói hương thoảng nhẹ trong sân chùa vắng. Bước ra cổng, lòng thấy thanh thản lạ thường."
+      - id: repair_the_house
+        text: "Ở nhà sửa mái nhà"
+        effects: [{ light: wealth, delta: +1 }, { stat: strength, delta: +1 }]
+        result_text: "Mấy tấm lá cọ cũ được thay mới, mái nhà hết dột. Mồ hôi ướt lưng áo, nhưng nhìn lên thấy chắc chắn hẳn."

@@ -1,0 +1,402 @@
+storylets:
+  # ==================== A. ORIGIN — tuổi thơ (0–12) ====================
+
+  # -- sex: male --
+  - id: origin_boy_follow_father_field
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [4, 8]
+      origin: { sex: male }
+    character: S_father
+    location: rice_field
+    props: [plow]
+    text: "Trời còn nhá nhem, cha đã dắt trâu ra đồng. Cậu lũn cũn theo sau, chân trần lún bùn, tay nắm chặt vạt áo cha."
+    choices:
+      - id: try_hold_plow
+        text: "Xin cầm cày thử"
+        effects: [{ stat: strength, delta: +1 }]
+        result_text: "Cày lệch hẳn một đường, cha bật cười, đặt tay lên tay cậu chỉnh lại. Bùn văng đầy má."
+      - id: sit_and_watch
+        text: "Ngồi bờ ruộng xem cha"
+        effects: [{ affection: S_father, delta: +1 }]
+        result_text: "Cậu ngồi im trên bờ, nhìn bóng cha đổ dài trên mặt nước ruộng, không nói gì."
+
+  - id: origin_boy_river_swim
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [5, 10]
+      origin: { sex: male }
+    location: river
+    text: "Đám trẻ trong xóm rủ nhau ra sông tập bơi. Nước mát lạnh, dòng chảy xiết hơn cậu tưởng."
+    choices:
+      - id: jump_in_deep
+        text: "Nhảy ra chỗ nước sâu"
+        effects: [{ stat: strength, delta: +1 }]
+        result_text: "Cậu uống một ngụm nước sông, sặc sụa, nhưng ngoi lên được, tự bơi vào bờ trong tiếng reo hò của lũ trẻ."
+      - id: stay_shallow
+        text: "Chỉ lội chỗ nước cạn"
+        effects: [{ stat: fortune, delta: +1 }]
+        result_text: "Cậu đứng mãi ở mép nước, nhìn tụi bạn vùng vẫy ngoài xa, lòng vừa thèm vừa sợ."
+
+  # -- sex: female --
+  - id: origin_girl_betel_leaf
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [6, 10]
+      origin: { sex: female }
+    character: S_mother
+    location: home
+    text: "Mẹ ngồi bên hiên, tay têm từng miếng trầu cánh phượng khéo léo. Con bé ngồi cạnh, mắt dán theo từng động tác."
+    choices:
+      - id: try_temp_trau
+        text: "Xin tập têm trầu"
+        effects: [{ stat: charm, delta: +1 }]
+        result_text: "Miếng trầu đầu tiên méo mó, cau cắt lệch tay. Mẹ không mắng, chỉ nắm tay con bé làm lại từ đầu."
+      - id: play_outside
+        text: "Chạy ra sân chơi"
+        effects: [{ affection: S_mother, delta: -1 }, { stat: charm, delta: +1 }]
+        result_text: "Con bé chạy mất dạng ngoài sân, bỏ lại mẹ một mình với rổ trầu, tiếng cười vọng lại từ xa."
+
+  - id: origin_girl_no_school
+    pack: farmer
+    type: passive
+    tone: tragic
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [6, 9]
+      origin: { sex: female }
+    character: S_father
+    location: home
+    text: "Thằng cu hàng xóm cắp sách đến lớp thầy đồ, con bé đứng nép cửa nhìn theo. Cha bảo con gái không cần biết chữ, biết thêu biết vá là đủ."
+    effects: [{ flag: denied_schooling }]
+
+  # -- birth_order: eldest --
+  - id: origin_eldest_mind_siblings
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [5, 10]
+      origin: { birth_order: eldest }
+    character: S_mother
+    location: home
+    text: "Mẹ bận tay ngoài ruộng, dặn với lại: 'Trông em cho mẹ.' Đứa em còn đỏ hỏn khóc ngặt trong nôi tre."
+    choices:
+      - id: rock_the_cradle
+        text: "Ở nhà ru em ngủ"
+        effects: [{ affection: S_mother, delta: +1 }, { flag: minded_siblings_young }]
+        result_text: "Đứa nhỏ ngồi lì bên nôi cả buổi, tay mỏi nhừ, nhưng em đã thiu thiu, hơi thở đều đặn."
+      - id: sneak_out_play
+        text: "Lén chạy ra ngoài chơi"
+        effects: [{ life_karma: -2 }]
+        result_text: "Về đến nhà, tiếng em khóc khản cả giọng vọng ra ngõ. Mẹ nhìn đứa nhỏ, không nói một lời."
+
+  - id: origin_eldest_carry_burden
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [7, 12]
+      origin: { birth_order: eldest }
+    character: S_father
+    location: home
+    text: "Tấm áo nâu bạc màu của cha được sửa lại vừa vặn — phận con lớn phải mặc đồ cũ, để dành phần mới cho em. Không ai nói ra, nhưng ai cũng hiểu."
+    effects: [{ affection: S_father, delta: +1 }]
+
+  # -- birth_order: middle --
+  - id: origin_middle_lost_in_crowd
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [4, 9]
+      origin: { birth_order: middle }
+    character: S_mother
+    location: home
+    text: "Anh lớn được cha dẫn ra đồng, em út được mẹ bế trên tay. Đứa nhỏ đứng giữa sân, không ai gọi tên, tự xỏ dép rồi lững thững ra vườn một mình."
+    effects: [{ stat: intellect, delta: +1 }]
+
+  - id: origin_middle_find_own_place
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [6, 11]
+      origin: { birth_order: middle }
+    character: S_childhood_friend
+    location: village
+    text: "Không ai để ý đứa nhỏ vắng nhà cả buổi. Đứa nhỏ lang thang khắp xóm, tự tìm lấy chỗ đứng cho riêng mình."
+    choices:
+      - id: make_friend
+        text: "Kết bạn xóm dưới"
+        effects: [{ affection: S_childhood_friend, delta: +2 }]
+        result_text: "Từ hôm đó, xóm dưới có thêm một đứa bạn thân, ngày nào cũng réo gọi nhau ra đầu ngõ."
+      - id: explore_alone
+        text: "Tự mình đi khám phá"
+        effects: [{ stat: intellect, delta: +1 }]
+        result_text: "Đứa nhỏ thuộc lòng từng ngõ ngách trong làng mà không cần ai dẫn, một mình cũng thấy đủ vui."
+
+  # -- birth_order: youngest --
+  - id: origin_youngest_spoiled
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [3, 8]
+      origin: { birth_order: youngest }
+    character: S_mother
+    location: home
+    text: "Mâm cơm dọn ra, miếng ngon nhất bao giờ cũng để phần con út. Anh chị nhường, mẹ gắp thêm, không ai nỡ la mắng điều gì."
+    choices:
+      - id: accept_favor
+        text: "Vui vẻ nhận phần hơn"
+        effects: [{ affection: S_mother, delta: +1 }, { stat: charm, delta: +1 }]
+        result_text: "Đứa nhỏ ăn ngon lành, cười toe toét, chẳng mảy may nghĩ ngợi gì thêm."
+      - id: share_with_sibling
+        text: "Chia bớt cho anh chị"
+        effects: [{ affection: S_mother, delta: +1 }, { life_karma: +2 }]
+        result_text: "Đứa nhỏ đẩy miếng ngon sang bát anh, mẹ nhìn thấy, im lặng gắp thêm cho một miếng khác."
+
+  - id: origin_youngest_free_roam
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [6, 12]
+      origin: { birth_order: youngest }
+    location: village
+    text: "Anh chị đã quen tay quen việc từ lâu, còn đứa nhỏ — phận con út — ít ai trông đợi phải làm gì ra hồn. Cả buổi chiều rảnh rang là của riêng mình."
+    choices:
+      - id: chase_dragonflies
+        text: "Rong chơi bắt chuồn chuồn"
+        effects: [{ stat: charm, delta: +1 }]
+        result_text: "Đứa nhỏ chạy khắp bờ ruộng, tay giơ cao chiếc vợt tre, cười khanh khách một mình."
+      - id: watch_elders_work
+        text: "Lân la xem người lớn làm"
+        effects: [{ stat: intellect, delta: +1 }]
+        result_text: "Không ai giao việc, đứa nhỏ đứng khoanh tay nhìn, thấy gì cũng lạ, cũng muốn hỏi."
+
+  # ==================== B. ĐỊNH HÌNH LỚN ====================
+
+  - id: shaping_school_or_field
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: deep
+    one_time: true
+    conditions:
+      life_stage: childhood
+      age_range: [6, 9]
+      flags_forbidden: [denied_schooling]
+    character: S_father
+    location: home
+    text: "Nhà chỉ lo nổi một trong hai: cho con đi học chữ thầy đồ, hay giữ con ở nhà phụ việc đồng áng. Cha hỏi, giọng nặng trĩu, chờ đứa nhỏ tự quyết."
+    choices:
+      - id: go_to_school
+        text: "Xin đi học chữ"
+        effects: [{ flag: went_to_school }, { flag: can_read }, { stat: intellect, delta: +2 }]
+        result_text: "Đứa nhỏ theo cha ra nhà thầy đồ, ôm theo tấm chiếu cói, lòng vừa háo hức vừa sợ nét chữ đầu tiên."
+      - id: work_the_fields
+        text: "Xin ra đồng phụ cha"
+        effects: [{ flag: worked_fields }, { stat: strength, delta: +2 }]
+        result_text: "Sáng hôm sau, đứa nhỏ đã có mặt ngoài ruộng, tay cầm liềm còn vụng về, lưng áo ướt đẫm mồ hôi."
+
+  - id: shaping_youth_path
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: deep
+    one_time: true
+    conditions:
+      life_stage: youth
+      age_range: [14, 19]
+    character: S_father
+    location: home
+    text: "Đứa nhỏ ngày nào giờ đã lớn lộc ngộc, phải tự chọn lấy một hướng đi: theo bạn lên rừng kiếm củi, ở nhà chăm ruộng cùng cha, hay ra chợ học nghề buôn bán."
+    choices:
+      - id: go_woodcutting
+        text: "Theo bạn lên rừng kiếm củi"
+        effects: [{ stat: strength, delta: +2 }, { flag: went_woodcutting }]
+        result_text: "Người trẻ vác bó củi đầu tiên về làng, vai đỏ rát nhưng trong túi đã có mấy đồng bán củi."
+      - id: stay_farm
+        text: "Ở nhà chăm ruộng"
+        effects: [{ flag: stayed_home_farm }, { stat: strength, delta: +1 }, { affection: S_father, delta: +1 }]
+        result_text: "Người trẻ nối nghiệp cha, sáng nào cũng ra đồng trước gà gáy, tay chai dần theo từng mùa lúa."
+      - id: go_market_trade
+        text: "Ra chợ học nghề buôn"
+        effects: [{ flag: learned_trading }, { stat: charm, delta: +2 }]
+        result_text: "Người trẻ theo chân bà con ra chợ phiên, học cách mặc cả từng đồng, dần quen tiếng rao mời."
+
+  # ==================== C. HOOK ====================
+
+  - id: hook_childhood_epidemic
+    pack: farmer
+    type: skill_check
+    tone: dark
+    weave_level: flat
+    hook: epidemic
+    one_time: true
+    conditions:
+      age_range: [3, 10]
+    character: S_mother
+    location: village
+    text: "Dịch bệnh tràn về làng, nhà nào cũng đóng cửa cài then. Trong nhà, em nhỏ bắt đầu sốt cao, mẹ cuống cuồng không biết xoay đâu ra thầy thuốc."
+    choices:
+      - id: fetch_healer
+        text: "Chạy đi gọi thầy lang"
+        check: { stat: fortune, difficulty: 13 }
+        on_success:
+          effects: [{ flag: village_respect }, { life_karma: +5 }]
+          result_text: "Đứa nhỏ chạy suốt mấy xóm mới gặp được thầy lang, dẫn về kịp lúc. Em thoát cơn sốt, mẹ ôm chặt lấy đứa nhỏ, nước mắt lẫn mồ hôi."
+        on_fail:
+          effects: [{ light: health, delta: -1 }]
+          result_text: "Đứa nhỏ chạy đến kiệt sức mà thầy lang đã đi khám xa, về đến nhà thì trời đã sập tối, chân tay run lẩy bẩy."
+      - id: stay_and_pray
+        text: "Ở nhà thắp hương cầu khấn"
+        effects: [{ affection: S_mother, delta: +1 }]
+        result_text: "Đứa nhỏ quỳ bên bàn thờ cùng mẹ, khói hương cay xè mắt, chỉ biết cầu trời cho em qua khỏi."
+
+  - id: hook_childhood_flood
+    pack: farmer
+    type: choice
+    tone: chaos
+    weave_level: reactive
+    hook: flood
+    one_time: true
+    conditions:
+      age_range: [4, 11]
+    character: S_father
+    location: dike
+    props: [rice_seed_jar]
+    text: "Mưa xối xả suốt ba ngày, đê vỡ một đoạn, nước tràn vào đồng. Cha vác bao cát chạy ra đắp đê, gọi cả nhà ra tiếp sức."
+    choices:
+      - id: help_patch_dike
+        text: "Ra đắp đê cùng cha"
+        effects: [{ stat: strength, delta: +1 }, { affection: S_father, delta: +2 }]
+        result_text: "Đứa nhỏ ôm bao cát nặng trĩu, ngã lên ngã xuống trong bùn, nhưng đoạn đê cũng tạm giữ được."
+      - id: save_rice_seed
+        text: "Cứu hũ thóc giống"
+        effects: [{ gain_item: rice_seed_jar }, { life_karma: +2 }]
+        result_text: "Đứa nhỏ ôm chặt hũ thóc giống chạy lên chỗ cao, nước đã ngập đến đầu gối sau lưng."
+      - id: flee_to_high_ground
+        text: "Chạy lên gò cao trú thân"
+        effects: [{ light: wealth, delta: -1 }]
+        result_text: "Đứa nhỏ đứng trên gò nhìn nước cuốn qua ruộng lúa nhà mình, lòng trống hoác, chẳng làm được gì."
+
+  - id: hook_childhood_tet
+    pack: farmer
+    type: passive
+    tone: peaceful
+    weave_level: flat
+    hook: tet_festival
+    conditions:
+      age_range: [4, 12]
+    character: S_mother
+    location: home
+    props: [ancestral_altar]
+    text: "Tết về, nhà nghèo cũng cố lo được nồi bánh chưng nhỏ, khoanh giò lụa mỏng. Cả nhà quây quần bên bếp lửa, chờ bánh chín tới sáng."
+    effects: [{ affection: S_mother, delta: +1 }, { life_karma: +2 }]
+
+  # ==================== D. ĐỜI THƯỜNG TỰ DO ====================
+
+  - id: daily_kitchen_smoke_memory
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    one_time: true
+    conditions:
+      age_range: [3, 9]
+    character: S_mother
+    location: home
+    text: "Chiều nào cũng vậy, khói bếp cuộn lên mái tranh lúc mẹ nhóm lửa nấu cơm. Đứa nhỏ ngồi bậc cửa, hít làn khói cay nồng quen thuộc, chẳng nghĩ ngợi gì."
+    effects: [{ flag: memory_kitchen_smoke }]
+
+  - id: daily_childhood_friend_kite
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      age_range: [5, 11]
+    character: S_childhood_friend
+    location: village
+    text: "Bạn thân rủ ra bãi sau làng chơi thả diều. Gió chiều lồng lộng, cả hai giành nhau cuộn dây."
+    choices:
+      - id: let_friend_hold_string
+        text: "Nhường bạn cầm dây diều"
+        effects: [{ affection: S_childhood_friend, delta: +2 }]
+        result_text: "Con diều lượn cao dần, bạn cười tít mắt, thỉnh thoảng ngoái lại khoe với đứa nhỏ."
+      - id: race_for_string
+        text: "Giành cầm dây diều trước"
+        effects: [{ stat: charm, delta: -1 }, { affection: S_childhood_friend, delta: -1 }, { stat: fortune, delta: +1 }]
+        result_text: "Hai đứa giằng co, dây đứt phựt, con diều chao đảo rồi lao xuống bụi tre. Cả hai đứng lặng nhìn nhau."
+
+  - id: daily_neighbor_girl_well
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      age_range: [12, 18]
+    character: S_neighbor_girl
+    location: stream
+    text: "Cô bé nhà bên ra suối gánh nước, đôi thùng nặng trĩu suýt ngã trên đường trơn. Người trẻ đứng gần đó, chưa biết nên giúp hay ngó lơ."
+    choices:
+      - id: help_carry_water
+        text: "Chạy lại đỡ gánh nước"
+        effects: [{ affection: S_neighbor_girl, delta: +2 }, { stat: strength, delta: +1 }]
+        result_text: "Người trẻ xách đỡ một thùng, cô bé đỏ mặt cảm ơn rối rít, cả quãng đường về chẳng ai nói thêm câu nào."
+      - id: walk_away
+        text: "Giả vờ không thấy, bỏ đi"
+        effects: [{ affection: S_neighbor_girl, delta: -1 }, { flag: enjoys_solitude }]
+        result_text: "Người trẻ quay đi, sau lưng nghe tiếng thùng nước loảng xoảng và tiếng cô bé thở dốc một mình."
+
+  - id: daily_skill_check_carry_rice
+    pack: farmer
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    conditions:
+      age_range: [13, 17]
+    location: market
+    text: "Mẹ nhờ gánh gạo ra chợ phiên bán đỡ, đường xa lại gập ghềnh, đôi quang gánh nặng trịch trên vai."
+    choices:
+      - id: carry_to_market
+        text: "Gánh gạo ra chợ"
+        check: { stat: strength, difficulty: 12 }
+        on_success:
+          effects: [{ stat: strength, delta: +1 }, { light: wealth, delta: +1 }]
+          result_text: "Người trẻ gánh trọn vẹn đến chợ, gạo bán hết sạch, về nhà còn dư mấy đồng lẻ."
+        on_fail:
+          effects: [{ light: wealth, delta: -1 }]
+          result_text: "Giữa đường, đòn gánh trượt vai, một bao gạo rơi xuống rãnh bùn, ướt sạch nửa bao."
+      - id: ask_help_carry
+        text: "Nhờ người xóm gánh giúp"
+        effects: [{ stat: charm, delta: +1 }, { light: wealth, delta: -1 }]
+        result_text: "Người trẻ ngồi nghỉ bên đường, nhờ được một người quen gánh đỡ nửa đường, nhưng phải trả công bằng nắm gạo nhỏ."

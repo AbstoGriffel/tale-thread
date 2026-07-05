@@ -1,0 +1,56 @@
+# SOULS registry — CORE sở hữu (doc 05 §3.1, §3.11). Pack KHÔNG được tự chế soul.
+# Soul không mang vai/tên cứng — vai + tên gán lúc đầu thai. Bất biến: soul_id + archetype.
+
+souls:
+  - soul_id: S_mother
+    name_pool: ["bà Thắm", "bà Nhài", "bà Sen", "bà Cúc"]
+    archetype: "tần tảo, thương con lặng lẽ, chịu đựng"
+  - soul_id: S_father
+    name_pool: ["ông Cả Đình", "ông Hai Lúa", "ông Mộc", "ông Tư Càng"]
+    archetype: "ít lời, nghiêm, thương con không nói ra"
+  - soul_id: S_childhood_friend
+    name_pool: ["thằng Cò", "cái Tí", "thằng Mến", "cái Gạo"]
+    archetype: "nghĩa khí, bộc trực, có sao nói vậy"
+  - soul_id: S_neighbor_girl
+    name_pool: ["cái Hồng", "cái Duyên", "cái Mơ", "cô Lụa"]
+    archetype: "dịu, tinh ý, nghĩ nhiều hơn nói"
+  - soul_id: S_village_elder
+    name_pool: ["lão Tư", "cụ Bái", "ông Từ giữ đình"]
+    archetype: "miệng cay, lòng không xấu, nhớ dai chuyện làng"
+  - soul_id: S_teacher
+    name_pool: ["thầy đồ Khiêm", "thầy Trợ", "cụ đồ Nho"]
+    archetype: "mực thước, tiếc tài, khó tính mà công bằng"
+  - soul_id: S_rich_landlord
+    name_pool: ["phú ông Bá Kiến", "ông Hội Đồng", "bá hộ Sung"]
+    archetype: "gian, tính đâu ra đó, tham nhưng biết sợ"
+  - soul_id: S_landlord_daughter
+    name_pool: ["cô Ba Trang", "cô Út Ngần", "tiểu thư Quỳnh"]
+    archetype: "kiêu mà cô đơn, sống trong lồng son"
+  - soul_id: S_official
+    name_pool: ["quan huyện Thừa", "thầy Lý", "ông Chánh tổng"]
+    archetype: "quyền biến, gió chiều nào che chiều ấy"
+  - soul_id: S_wanderer
+    name_pool: ["gã Khách", "người hát xẩm", "ông lang thang"]
+    archetype: "bí ẩn, nay đây mai đó, biết nhiều chuyện thiên hạ"
+  - soul_id: S_tea_seller
+    name_pool: ["cô hàng nước Mận", "bà Béo bán nước", "dì Thơm"]
+    archetype: "xởi lởi, tai của cả làng, thương người sa cơ"
+  - soul_id: S_rival
+    name_pool: ["thằng Đực", "gã Sẹo", "thằng Ba Gà"]
+    archetype: "hiếu thắng, ganh, nóng — nhưng biết ơn ai từng tử tế"
+
+  # Nhân vật cố định (fixed_role) — truyền thuyết & phán xử
+  - soul_id: S_river_god
+    name_pool: ["ông lão râu tóc bạc phơ"]
+    archetype: "hiền từ, thử lòng người"
+    fixed_role: river_god
+    thread_id: golden_axe
+  - soul_id: S_great_bird
+    name_pool: ["chim đại bàng", "con chim lạ"]
+    archetype: "sòng phẳng, ăn khế trả vàng, đo lòng tham bằng cái túi"
+    fixed_role: great_bird
+    thread_id: golden_starfruit
+  - soul_id: S_diem_vuong
+    name_pool: ["Diêm Vương"]
+    archetype: "nghiêm mà từ bi, nhớ hết, không vội"
+    fixed_role: judge

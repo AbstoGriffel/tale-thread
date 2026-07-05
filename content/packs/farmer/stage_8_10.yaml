@@ -1,0 +1,214 @@
+storylets:
+  - id: centenary_feast
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 2
+    one_time: true
+    conditions:
+      age_range: [88, 111]
+    location: communal_house
+    character: S_village_elder
+    text: "Đình làng dựng rạp, cỗ bàn bày kín sân. Trai tráng khiêng chiếc võng đỏ ra đón, cả làng gọi lão/bà là cụ trăm tuổi — chuyện xưa nay hiếm gặp."
+    choices:
+      - id: nhan_le_mung_tho
+        text: "Ngồi giữa đình nhận lễ"
+        effects: [{ flag: village_respect }, { life_karma: +5 }]
+        result_text: "Lão/bà ngồi giữa chiếu hoa, tay run run nhận từng lời chúc. Trong lòng vừa ấm vừa ngượng."
+      - id: xin_lang_le
+        text: "Xin ngồi lặng một góc"
+        effects: [{ affection: S_village_elder, delta: +2 }]
+        result_text: "Lão/bà lui vào góc hiên, chỉ gật đầu cảm ơn. Người làng nhìn nhau, càng thêm nể cái nết khiêm nhường."
+
+  - id: names_all_gone
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    text: "Lão/bà ngồi bậc thềm, lẩm nhẩm đếm lại tên người quen thuở nhỏ. Hết người này đến người kia, đều đã về đất. Đến cuối cùng, chỉ còn nhớ mỗi tên mình."
+
+  - id: grandchildren_ask_past
+    pack: farmer
+    type: choice
+    tone: zen
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    text: "Lũ cháu quây quanh chõng tre, đòi lão/bà kể chuyện thời trẻ. Ánh mắt trong veo chờ đợi, như thể trăm năm trước là chuyện cổ tích."
+    choices:
+      - id: ke_that_ca_xau_ho
+        text: "Kể thật, cả điều xấu hổ"
+        effects: [{ life_karma: +5 }]
+        result_text: "Lũ cháu cười rũ khi nghe chuyện lão/bà từng trốn học đi bắt cá cùng bạn cũ. Đâu đó trong lồng ngực, lão/bà thấy nhẹ."
+      - id: ke_dep_thoi
+        text: "Chỉ kể chuyện đẹp"
+        effects: [{ life_karma: -2 }, { affection: S_childhood_friend, delta: +2 }]
+        result_text: "Lão/bà gọt giũa lại câu chuyện, chừa hết những chỗ dở dang. Cháu con tin sái cổ, mắt sáng rỡ."
+
+  - id: teeth_gone_ears_sharp
+    pack: farmer
+    type: passive
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    text: "Răng lão/bà rụng gần hết, mắt nhìn cái gì cũng nhòe. Vậy mà tiếng con mèo động máng cám ngoài sân, lão/bà nghe rõ mồn một, đoán trúng phóc."
+
+  - id: last_visit_to_field
+    pack: farmer
+    type: choice
+    tone: zen
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [88, 111]
+    props: [plow]
+    location: rice_field
+    text: "Lão/bà chống gậy ra tới bờ ruộng, tay đặt lên cán cày cũ mòn nhẵn. Có lẽ đây là lần cuối chân còn bước tới được chốn này."
+    choices:
+      - id: cam_cay_mot_luc
+        text: "Cầm cày đứng một lúc"
+        effects: [{ life_karma: +3 }]
+        result_text: "Lão/bà không cày nổi nữa, chỉ đứng tựa, gió đồng thổi qua như ngày xưa."
+      - id: quay_ve_khong_ngoanh_lai
+        text: "Quay về, không ngoảnh lại"
+        effects: [{ reward_trait: contentment }]
+        result_text: "Lão/bà bước đi, không ngoái lại. Trong lòng nhẹ tênh, như thể đã trả xong món nợ đồng áng."
+
+  - id: kitchen_smoke_at_hundred
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: reactive
+    weight: 2
+    one_time: true
+    conditions:
+      age_range: [88, 111]
+      flags_required: [memory_kitchen_smoke]
+    location: home
+    text: "Khói bếp chiều nay cong lên mái tranh, y hệt cái ngày lão/bà còn bé đứng nhìn mẹ nấu cơm. Trăm năm, khói vẫn bay một kiểu."
+
+  - id: village_fortune_new_year
+    pack: farmer
+    type: skill_check
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    location: pagoda
+    text: "Mùng một Tết, dân làng vây quanh xin lão/bà gieo quẻ đầu năm. Ống xăm run run trong tay, cả sân đình nín thở chờ que rơi."
+    choices:
+      - id: gieo_que
+        text: "Gieo quẻ cho làng"
+        check: { stat: fortune, difficulty: 10 }
+        on_success: { effects: [{ flag: village_respect }, { life_karma: +3 }] }
+        on_fail: { effects: [{ life_karma: -2 }] }
+        result_text: "Que xăm rơi xuống chiếu, cả sân đình xôn xao. Lão/bà chỉ ngồi im, để trời đất định đoạt."
+      - id: tu_choi_gieo
+        text: "Từ chối, nhường người khác"
+        effects: [{ affection: S_village_elder, delta: +1 }]
+        result_text: "Lão/bà xua tay cười, nhường việc ấy cho người trẻ. Đám đông tiếc nuối nhưng cũng gật gù."
+
+  - id: choose_resting_place
+    pack: farmer
+    type: choice
+    tone: zen
+    weave_level: reactive
+    weight: 2
+    one_time: true
+    conditions:
+      age_range: [88, 111]
+      marital: [married, widowed]
+    text: "Lão/bà nghĩ tới ngày mai không còn nữa. Muốn nằm dưới gốc đa đầu làng lộng gió, hay bên phần mộ người từng đầu ấp tay gối?"
+    choices:
+      - id: goc_da_dau_lang
+        text: "Gốc đa đầu làng"
+        effects: [{ life_karma: +2 }]
+        result_text: "Lão/bà chỉ tay ra gốc đa, nơi trẻ con vẫn nô đùa mỗi chiều. Muốn được nghe tiếng cười ấy mãi."
+      - id: canh_mo_nguoi_thuong
+        text: "Cạnh mộ người thương"
+        effects: [{ reward_trait: quiet_grief }]
+        result_text: "Lão/bà muốn nằm gần nơi người ấy đã yên nghỉ bao năm. Cách nhau một đời, giờ chỉ còn một bước chân."
+
+  - id: burying_own_child
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: flat
+    weight: 2
+    one_time: true
+    conditions:
+      age_range: [88, 111]
+      flags_required: [has_children]
+    text: "Đầu bạc tiễn đầu xanh — chuyện lẽ ra không nên có, vậy mà lão/bà phải đứng nhìn quan tài của chính con mình hạ xuống."
+    choices:
+      - id: nen_dau_yen_long_chau
+        text: "Nén đau, giữ vững cho cháu con"
+        effects: [{ light: health, delta: -1 }, { reward_trait: iron_will }]
+        result_text: "Lão/bà đứng thẳng lưng suốt buổi lễ, tay run nhưng không rơi một giọt nước mắt trước mặt cháu con."
+      - id: khoc_that_ra
+        text: "Khóc thật, không giấu diếm"
+        effects: [{ life_karma: +2 }]
+        result_text: "Lão/bà khóc như một đứa trẻ, tiếng nấc vỡ ra giữa đám tang. Không ai trách, chỉ có xót thương."
+
+  - id: teaching_village_children
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+      flags_required: [can_read]
+    location: home
+    text: "Trẻ con trong xóm hay chạy sang xin lão/bà dạy dăm chữ. Nét chữ run run trên nền đất, nhưng mắt các cháu sáng rưng rưng."
+    choices:
+      - id: day_tan_tinh
+        text: "Dạy tận tình từng chữ"
+        effects: [{ life_karma: +3 }, { light: health, delta: -1 }]
+        result_text: "Lão/bà ngồi cả buổi chiều nắn từng nét, lưng mỏi rã nhưng lòng vui như hội."
+      - id: day_qua_loa
+        text: "Dạy qua loa cho có"
+        effects: [{ life_karma: +1 }]
+        result_text: "Lão/bà chỉ bày sơ vài chữ rồi bảo các cháu tự viết. Không mệt, nhưng trong bụng thấy hơi áy náy."
+
+  - id: market_day_stroll
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    location: market
+    character: S_tea_seller
+    text: "Lão/bà chống gậy ra chợ phiên, không mua bán gì, chỉ đi một vòng ngó nghiêng. Mùi rau, tiếng mặc cả, tất cả quen thuộc như hơi thở."
+    choices:
+      - id: ngoi_ban_nuoc_che
+        text: "Ngồi quán nước chè"
+        effects: [{ affection: S_tea_seller, delta: +2 }]
+        result_text: "Lão/bà ngồi mãi bên quán nước, chuyện trò với bà hàng chè quen mặt đã mấy chục năm."
+      - id: di_mot_vong_roi_ve
+        text: "Đi một vòng rồi về"
+        effects: [{ life_karma: +1 }]
+        result_text: "Lão/bà đi chậm rãi hết dãy hàng, không mua gì, chỉ để lòng mình no đủ."
+
+  - id: evening_by_the_altar
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [88, 111]
+    props: [ancestral_altar]
+    location: home
+    text: "Tối tối, lão/bà vẫn ra thắp nén nhang trước bàn thờ tổ tiên. Khói nhang mỏng manh bay lên, lão/bà ngồi lặng thật lâu, không nghĩ gì cả."

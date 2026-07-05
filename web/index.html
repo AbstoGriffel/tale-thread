@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tale Thread — Trăm Kiếp Luân Hồi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+<body>
+
+<!-- thanh trên (mobile + nút chung) -->
+<header id="topbar">
+  <div id="bar-info"></div>
+  <div id="bar-actions">
+    <button id="btn-profile" title="Căn cơ & sưu tập">☰</button>
+    <button id="btn-fast" title="Tua nhanh (test)">≫</button>
+  </div>
+</header>
+
+<div id="page">
+  <!-- panel trái: nhân vật + đèn sinh tồn -->
+  <aside id="left">
+    <div class="panel" id="p-char"></div>
+    <div class="panel" id="p-lights"></div>
+  </aside>
+
+  <!-- cột truyện -->
+  <main id="story">
+    <div id="log"></div>
+  </main>
+
+  <!-- panel phải: nghiệp -->
+  <aside id="right">
+    <div class="panel" id="p-karma"></div>
+  </aside>
+</div>
+
+<!-- màn hình bắt đầu -->
+<div id="start" class="screen">
+  <div class="start-box">
+    <h1>TALE THREAD</h1>
+    <p class="tagline">trăm kiếp luân hồi · một sợi chỉ kể chuyện</p>
+    <div id="start-body"><p>Đang tải content…</p></div>
+    <button id="btn-start" class="btn-rebirth">ĐẦU THAI</button>
+    <button id="btn-reset" class="btn-ghost">xóa luân hồi</button>
+  </div>
+</div>
+
+<!-- màn Diêm Vương -->
+<div id="overlay" class="screen"></div>
+
+<!-- modal profile -->
+<div id="modal" class="screen"></div>
+
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

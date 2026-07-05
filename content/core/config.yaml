@@ -1,0 +1,72 @@
+# CONFIG — mọi con số tune của game (doc 05 §3.9). Không chứa content.
+# Số đánh dấu "mẫu" trong doc = số ở đây; tune qua playtest.
+
+stages:
+  # stage_index: {ages: [min, max], beats: số beat, death_rate: xác suất mỗi lá là death card}
+  0:  { ages: [0, 10],    beats: 2, death_rate: 0.06 }
+  1:  { ages: [11, 21],   beats: 3, death_rate: 0.03 }
+  2:  { ages: [22, 32],   beats: 3, death_rate: 0.05 }
+  3:  { ages: [33, 43],   beats: 3, death_rate: 0.08 }
+  4:  { ages: [44, 54],   beats: 4, death_rate: 0.15 }
+  5:  { ages: [55, 65],   beats: 3, death_rate: 0.30 }
+  6:  { ages: [66, 76],   beats: 3, death_rate: 0.45 }
+  7:  { ages: [77, 87],   beats: 2, death_rate: 0.60 }
+  8:  { ages: [88, 98],   beats: 2, death_rate: 0.75 }
+  9:  { ages: [99, 109],  beats: 2, death_rate: 0.90 }
+  10: { ages: [110, 111], beats: 1, death_rate: 0.90 }
+
+death:
+  fortune_k: 0.05          # effective_death_rate = death_rate × (1 − k × fortune)
+  rate_floor: 0.01
+  pity_no_child_death_twice: true   # không chết trước 10 tuổi hai kiếp liên tiếp
+
+life_stage:                # dẫn xuất từ age (doc 05 §2)
+  childhood: [0, 12]
+  youth: [13, 21]
+  adulthood: [22, 50]
+  twilight: [51, 111]
+
+stats:
+  names: [strength, intellect, charm, fortune]
+  start_base: 5            # cộng thêm start_state của pack/origin
+  max: 15
+  check_roll: "stat + 1d10 >= difficulty"   # luật phán định
+
+lights:                    # 2 đèn sinh tồn theo realm (doc 05 §3.9)
+  human:
+    health: { states: [sick, frail, healthy], display: ["bệnh nặng", "ốm yếu", "khỏe"] }
+    wealth: { states: [poor, enough, rich],   display: ["nghèo", "đủ ăn", "khá giả"], reveal_at_stage: 2 }
+
+life_karma:
+  band_good: 20            # life_karma_band: good ≥ +20, evil ≤ −20
+  band_evil: -20
+  action_deltas: { evil_major: -15, evil_mid: -5, evil_minor: -2, good_minor: 2, good_mid: 5, good_major: 15 }
+
+karma:                     # meta 0–10, hysteresis (doc 02 §2)
+  start: 5
+  min: 0
+  max: 10
+
+life_score_weights:        # doc 02 §4
+  longevity_per_year: 10
+  offspring_each: 300
+  fame_each: 500
+  wealth_peak: { poor: 0, enough: 200, rich: 600 }
+  tale_each: 400
+  bond_settled_each: 350
+  death_rarity_max: 500
+
+bonds:
+  keep_soul_min_bond: 2    # karmic_bond ≥ ngưỡng thì soul theo sang kiếp sau
+  affection_neutral: 5
+
+hooks:                     # sự kiện thời thế — CORE sở hữu danh sách; lá phản hồi thuộc pack
+  list: [famine, war_draft, epidemic, flood, tet_festival, tax_collector]
+  fire_chance_per_stage: 0.35   # mỗi stage roll 1 lần; trúng thì 1 beat ưu tiên lá hook
+  allowed_stages:               # hook chỉ nổ ở stage có nghĩa
+    famine:        [1, 2, 3, 4, 5, 6]
+    war_draft:     [1, 2, 3, 4]
+    epidemic:      [0, 1, 2, 3, 4, 5, 6, 7]
+    flood:         [0, 1, 2, 3, 4, 5, 6]
+    tet_festival:  [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    tax_collector: [2, 3, 4, 5]

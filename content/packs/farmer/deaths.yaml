@@ -1,0 +1,80 @@
+deaths:
+  - id: snake_bite_field
+    pack: farmer
+    stage_range: [1, 5]
+    draw_weight: 4
+    lethality: 0.35
+    text: "Đang be bờ giữa trưa, tay chợt chạm phải khoanh mát lạnh cuộn trong đám cỏ. Con rắn lục phóng lên, cắm phập vào cổ tay."
+    survive_text: "Garô kịp trên đường chạy về, người sốt run nhưng nọc độc chưa kịp lan xa."
+    death_text: "Cánh đồng buổi trưa vắng ngắt. Chiếc nón lá rơi lại giữa luống cày, không ai kịp nghe tiếng kêu."
+
+  - id: buffalo_gore
+    pack: farmer
+    stage_range: [1, 4]
+    draw_weight: 3
+    lethality: 0.3
+    text: "Con trâu cái vốn hiền, sáng nay không hiểu sao húc thẳng vào bụng lúc đang dắt ra đồng, cả người bay qua bờ ruộng."
+    survive_text: "Ngã sõng soài xuống ruộng bùn, đau điếng nhưng trâu đã kịp dừng, chỉ trầy trật vài chỗ."
+    death_text: "Con trâu đứng lặng giữa ruộng, nhìn cái bờ cỏ nơi chủ nó vừa ngã xuống, không còn động đậy."
+
+  - id: harvest_exhaustion
+    pack: farmer
+    stage_range: [3, 6]
+    draw_weight: 4
+    lethality: 0.4
+    modifiers:
+      health: { sick: +0.25, healthy: -0.1 }
+    text: "Ba ngày liền gặt xuyên trưa cho kịp trời mưa, lưng còng xuống như cây lúa trĩu bông, ngực bỗng nghẹn đi giữa ruộng."
+    survive_text: "Ngồi bệt xuống bờ ruộng thở dốc, uống ngụm nước vối rồi cũng gượng gặt nốt buổi."
+    death_text: "Liềm rơi giữa luống lúa chưa gặt hết. Nắng vẫn gắt, đồng vẫn vàng, chỉ người là nằm xuống."
+
+  - id: famine_starvation
+    pack: farmer
+    stage_range: [2, 6]
+    draw_weight: 3
+    lethality: 0.35
+    modifiers:
+      wealth: { poor: +0.25, rich: -0.3 }
+    choice:
+      - text: "Ăn cháo cám cầm hơi"
+        effects: [{ light: health, delta: -1 }, { life_karma: +2 }]
+        lethality: 0.15
+    text: "Năm mất mùa, thóc trong bồ cạn từ tháng trước. Bụng réo cả đêm, chân tay rã rời không buồn nhấc nổi cuốc."
+    survive_text: "Cầm cự được đến ngày giáp hạt, gầy rộc nhưng còn đứng vững trên đôi chân mình."
+    death_text: "Bồ thóc trống không đến tận đáy. Người nằm xuống lặng lẽ như một cây lúa gãy giữa mùa đói."
+
+  - id: falling_tree_woodcutting
+    pack: farmer
+    stage_range: [1, 4]
+    draw_weight: 3
+    lethality: 0.3
+    text: "Vào rừng đốn củi lúc chiều muộn, nhát rìu cuối cùng bổ trúng thân cây mục, cả tán lá đổ ập xuống bất ngờ."
+    survive_text: "Nhảy tránh kịp sang bên, cành cây chỉ sượt qua vai, để lại vệt xước dài."
+    death_text: "Tán cây nằm vắt ngang lối mòn. Chiếc rìu văng ra xa, lưỡi vẫn còn dính đất."
+
+  - id: dike_flood_sweep
+    pack: farmer
+    stage_range: [2, 6]
+    draw_weight: 3
+    lethality: 0.4
+    text: "Đêm hộ đê, nước sông dâng cao tràn qua thân đê đắp vội. Một khúc đê vỡ, dòng nước cuốn phăng người đang gia cố."
+    survive_text: "Bám được vào bó tre chắn ngang dòng, người trôi dạt vào bờ, run rẩy nhưng còn sống."
+    death_text: "Đê vỡ rồi cũng vá lại được. Người mất trong đêm ấy, làng chỉ tìm thấy chiếc áo tơi mắc trên bụi tre ven sông."
+
+  - id: cold_field_winter
+    pack: farmer
+    stage_range: [4, 8]
+    draw_weight: 4
+    lethality: 0.45
+    text: "Tháng giá rét, lội ruộng sâu cấy vụ chiêm từ tinh mơ, chân tay tê cóng, người run lên từng cơn không dứt."
+    survive_text: "Về đến nhà, ngồi bên bếp lửa hồi lâu mới thấy hơi ấm trở lại trong người."
+    death_text: "Ruộng chiêm vẫn còn dở dang mấy luống. Người nằm xuống bờ cỏ, lạnh hơn cả nước ruộng tháng giá."
+
+  - id: wasp_nest_orchard
+    pack: farmer
+    stage_range: [0, 2]
+    draw_weight: 3
+    lethality: 0.25
+    text: "Nghịch chọc tổ ong vò vẽ treo trên cây ổi sau vườn, cả đàn ong túa ra, đuổi theo đứa nhỏ chạy khắp sân."
+    survive_text: "Vài vết sưng đỏ trên tay, khóc thét một trận nhưng rồi cũng nín, vẫn còn nguyên vẹn."
+    death_text: "Đàn ong tản đi khi trời tắt nắng. Đứa nhỏ nằm im dưới gốc ổi, vườn nhà vắng tiếng cười từ hôm ấy."

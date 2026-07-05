@@ -1,0 +1,34 @@
+# PACK Nông Dân — manifest (doc 05 §3.11)
+pack:
+  id: farmer
+  realm: human
+  name: "Nông Dân"
+  era: old_vietnam            # làng quê Bắc Bộ phong kiến ước lệ, không gắn triều đại cụ thể
+  origins:
+    sex:         { values: [male, female], arc_defining: true }
+    birth_order: { values: [eldest, middle, youngest] }
+  start_state:
+    base: { wealth: poor, health: healthy }
+    stats: { strength: 6, intellect: 4, charm: 5, fortune: 5 }
+    by_origin:
+      "{sex: female}":          { flags: [daughter_duties] }
+      "{birth_order: eldest}":  { flags: [family_burden] }
+      "{birth_order: youngest}": { flags: [least_expected] }
+  include: [common_human]
+  coverage:                    # QC máy-kiểm — validate.py đọc khối này
+    min_cards_per_stage: 7     # tính cả common_human sau include
+    origin_childhood_cards: 2  # mỗi giá trị origin ≥2 lá riêng ở stage 0–2
+    core_hooks: [famine, war_draft, epidemic, flood, tet_festival, tax_collector]
+    min_cards_per_hook: 2
+    cross_life_hooks: [i_owe, owed_to_me]
+    min_choice_cards_per_stage: 3   # đảm bảo ≥1 beat quyết định/stage khi bốc
+  threads: [golden_axe, golden_starfruit, tet_neu_pole]
+  files:
+    storylets:
+      - stage_0_1.yaml
+      - stage_2_3.yaml
+      - stage_4_5.yaml
+      - stage_6_7.yaml
+      - stage_8_10.yaml
+      - threads.yaml
+    deaths: deaths.yaml

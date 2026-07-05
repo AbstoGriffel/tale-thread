@@ -1,0 +1,107 @@
+deaths:
+  - id: toddler_drowning
+    pack: common_human
+    stage_range: [0, 1]
+    draw_weight: 4
+    lethality: 0.3
+    text: "Đứa nhỏ mải đuổi theo con chuồn chuồn, sẩy chân xuống mương nước sau nhà. Tiếng nước động khẽ, rồi im bặt."
+    survive_text: "Bà hàng xóm giặt áo gần đó nghe tiếng nước, lôi đứa nhỏ lên kịp lúc, ho sặc sụa nhưng còn thở."
+    death_text: "Mương nước lặng trở lại như chưa có gì. Chiếc dép nhỏ nổi lên, xoay tròn một vòng rồi dạt vào bờ."
+
+  - id: cholera_outbreak
+    pack: common_human
+    stage_range: [0, 7]
+    draw_weight: 3
+    lethality: 0.5
+    choice:
+      - text: "Bán ruộng mời thầy lang"
+        effects: [{ light: wealth, delta: -1 }]
+        lethality: 0.05
+    text: "Dịch tả tràn qua xóm, nhà nào cũng đóng cửa cài then. Trong người bỗng nôn ọe, ruột quặn từng cơn, người lả đi như tàu lá héo."
+    survive_text: "Ba ngày liền vật vã, rồi cơn sốt buông tha, người nhẹ bẫng như vừa qua một trận lũ."
+    death_text: "Chiếu cói cuốn vội ngoài sân, không kịp gọi thầy. Xóm làng nhìn nhau, không ai dám lại gần."
+
+  - id: malaria_fever
+    pack: common_human
+    stage_range: [1, 6]
+    draw_weight: 4
+    lethality: 0.4
+    text: "Cơn rét từ trong xương chạy ra, rồi lại nóng hầm hập như lửa đốt. Sốt rét rừng vật cho không ngóc đầu dậy nổi."
+    survive_text: "Sau cữ sốt thứ tư, người dứt cơn, da vàng vọt nhưng mắt đã tỉnh táo trở lại."
+    death_text: "Cơn rét cuối cùng không buông ra nữa. Người nằm co ro dưới lớp chăn mỏng, im như đã ngủ từ lâu."
+
+  - id: river_accident
+    pack: common_human
+    stage_range: [1, 4]
+    draw_weight: 4
+    lethality: 0.3
+    text: "Qua đò lúc nước lớn, thuyền chòng chành giữa dòng. Một con sóng bất chợt đánh ngang, cả người lẫn hàng đổ xuống nước."
+    survive_text: "Bám được vào mạn thuyền, ho sặc nước nhưng còn kịp trồi lên thở."
+    death_text: "Dòng sông cuộn lên rồi phẳng lặng như chưa từng có ai qua đó."
+
+  - id: difficult_childbirth
+    pack: common_human
+    stage_range: [2, 3]
+    origin: { sex: female }
+    draw_weight: 3
+    lethality: 0.45
+    modifiers:
+      health: { sick: +0.3, healthy: -0.15 }
+    text: "Cơn đau đẻ kéo dài từ đêm sang sáng, bà đỡ lau mồ hôi trán, mặt càng lúc càng tái."
+    survive_text: "Tiếng khóc trẻ sơ sinh vang lên, tiếng thở dài nhẹ nhõm của cả gian nhà theo sau."
+    death_text: "Tiếng khóc trẻ vang lên trong gian nhà, nhưng người mẹ đã lặng đi, không còn nghe thấy nữa."
+
+  - id: middle_age_illness
+    pack: common_human
+    stage_range: [4, 7]
+    draw_weight: 4
+    lethality: 0.55
+    choice:
+      - text: "Cầm cố nhà mời thầy"
+        effects: [{ light: wealth, delta: -1 }, { flag: in_debt }]
+        lethality: 0.15
+    text: "Một trận ốm nặng ập xuống giữa tuổi làm trụ cột, người gầy rộc, cơm cháo không nuốt nổi qua ngày."
+    survive_text: "Cơn bệnh lui dần sau nhiều tuần, người ngồi dậy được, gượng cười với con cháu quanh giường."
+    death_text: "Giường chiếu lặng đi giữa buổi trưa, tiếng gọi của con cháu không còn ai đáp lại."
+
+  - id: elderly_stumble
+    pack: common_human
+    stage_range: [6, 9]
+    draw_weight: 5
+    lethality: 0.35
+    text: "Trước sân đình, lão trượt chân trên vũng rêu ai đó vừa quét sân để lại, ngã sấp một cú trời giáng."
+    survive_text: "Ngồi dậy được, xoa mông cười trừ, chỉ đau ê ẩm vài hôm là lại chống gậy ra đình như cũ."
+    death_text: "Cú ngã ấy không đứng dậy nổi nữa. Sân đình vẫn còn vết rêu, chẳng ai buồn quét đi."
+
+  - id: elderly_lung_disease
+    pack: common_human
+    stage_range: [6, 9]
+    draw_weight: 4
+    lethality: 0.6
+    modifiers:
+      wealth: { rich: -0.15 }
+    choice:
+      - text: "Mời thầy thuốc bốc thang"
+        effects: [{ light: wealth, delta: -1 }]
+        lethality: 0.2
+    text: "Từng cơn ho khan xé ngực kéo dài suốt đêm, lồng ngực lép kẹp theo từng nhịp thở khó nhọc."
+    survive_text: "Thang thuốc ngấm dần, cơn ho thưa lại, đêm ngủ được giấc trọn vẹn đầu tiên sau nhiều tháng."
+    death_text: "Tiếng ho tắt hẳn giữa đêm. Ngọn đèn dầu đầu giường vẫn cháy, soi một khoảng lặng."
+
+  - id: peaceful_passing_in_sleep
+    pack: common_human
+    stage_range: [8, 10]
+    draw_weight: 3
+    lethality: 0.85
+    text: "Đêm ấy lão lên giường sớm hơn thường lệ, dặn dò con cháu vài câu vụn vặt rồi kéo chăn nằm nghiêng."
+    survive_text: "Sáng ra lão vẫn dậy sớm như mọi ngày, pha ấm trà, ngồi nhìn nắng lên qua khe cửa."
+    death_text: "Sáng ra, chăn vẫn đắp ngay ngắn, hơi thở đã lặng từ lúc nào không ai hay."
+
+  - id: lamp_running_dry
+    pack: common_human
+    stage_range: [9, 10]
+    draw_weight: 2
+    lethality: 0.95
+    text: "Ngọn đèn dầu đầu giường chao nhẹ, hơi thở mỏng dần như sợi khói cuối cùng."
+    survive_text: "Đèn chao rồi lại sáng, hơi thở đều trở lại, nhẹ như chưa từng đứt quãng."
+    death_text: "Ngọn đèn tắt hẳn. Căn nhà chìm vào một khoảng tối rất khẽ."

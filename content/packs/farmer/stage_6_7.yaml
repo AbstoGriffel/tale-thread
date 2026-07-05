@@ -1,0 +1,282 @@
+storylets:
+  # --- A. TRAO LẠI (3 lá) ---
+
+  - id: divide_land_among_children
+    pack: farmer
+    type: choice
+    tone: noble
+    weave_level: reactive
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [66, 87]
+      flags_required: [has_children, own_land]
+    text: "Ruộng vườn tích cóp cả đời, giờ phải định đoạt. Con cháu ngồi quanh chiếu, chờ lão/bà cất lời."
+    choices:
+      - id: split_equally
+        text: "Chia đều các con"
+        effects: [{ flag: land_divided_equally }, { life_karma: +5 }]
+        result_text: "Các con nhận phần bằng nhau, không ai hơn kém. Có đứa mừng ra mặt, có đứa lặng thinh."
+      - id: follow_eldest_son_custom
+        text: "Theo lệ con trưởng"
+        effects: [{ flag: land_to_eldest_son_by_custom }, { flag: village_respect }]
+        result_text: "Ruộng tốt về tay con trưởng như lệ làng. Làng gật đầu khen phải đạo, đứa út thì lặng người."
+      - id: keep_retirement_land
+        text: "Giữ lại phần dưỡng già"
+        effects: [{ flag: land_kept_for_retirement }, { light: wealth, delta: +1 }]
+        result_text: "Lão/bà giữ lại vài sào phòng thân. Con cái không nói gì, nhưng ánh mắt thoáng chút tính toán."
+
+  - id: teach_grandchild
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: reactive
+    weight: 3
+    conditions:
+      age_range: [66, 87]
+      flags_required: [has_children]
+    text: "Đứa cháu nhỏ ngồi bên hiên, mắt tròn xoe nhìn lão/bà. Có gì để truyền lại cho nó đây?"
+    choices:
+      - id: teach_reading
+        text: "Dạy chữ cho cháu"
+        effects: [{ flag: taught_grandchild_to_read }, { life_karma: +2 }]
+        result_text: "Nếu ngày xưa từng cắp sách đến trường thì nét chữ còn nhớ; bằng không, lão/bà nhờ thầy đồ trong làng, chỉ ngồi cạnh cháu mà nghe."
+      - id: teach_farming
+        text: "Truyền nghề làm ruộng"
+        effects: [{ flag: taught_grandchild_farming }, { stat: strength, delta: -1 }]
+        result_text: "Bàn tay run run cầm lấy tay cháu, dẫn từng bước xuống ruộng. Chân lún trong bùn mà lòng nhẹ hẳn."
+
+  - id: write_will_or_instruct
+    pack: farmer
+    type: choice
+    tone: noble
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [66, 87]
+    props: [ancestral_altar]
+    text: "Trước bàn thờ tổ tiên, lão/bà trải tờ giấy, cầm bút. Đến lúc phải viết lại những gì cần dặn."
+    choices:
+      - id: write_formal_will
+        text: "Viết văn tự rõ ràng"
+        effects: [{ flag: has_written_will }, { life_karma: +2 }]
+        result_text: "Từng chữ được ghi cẩn thận, có lý trưởng làm chứng. Con cháu sau này khỏi tranh cãi."
+      - id: verbal_instructions
+        text: "Chỉ dặn dò bằng miệng"
+        effects: [{ flag: verbal_instructions_only }]
+        result_text: "Lão/bà nắm tay từng đứa, dặn dò câu được câu mất. Lời nói gió bay, chẳng biết ai còn nhớ."
+
+  # --- B. HOOK (2 lá) ---
+
+  - id: tet_in_old_age
+    pack: farmer
+    type: choice
+    tone: peaceful
+    hook: tet_festival
+    weave_level: reactive
+    weight: 4
+    conditions:
+      age_range: [66, 87]
+      flags_required: [has_children]
+    text: "Tết về, khói pháo lẫn mùi bánh chưng khắp xóm. Lão/bà ngồi trước sân, ngóng bóng con cháu ngoài ngõ."
+    choices:
+      - id: prepare_full_reunion_meal
+        text: "Dọn mâm chờ đông đủ"
+        effects: [{ flag: tet_full_reunion }, { life_karma: +2 }]
+        result_text: "Cả nhà kéo về đúng như lòng mong. Sân nhà rộn tiếng cười, mâm cỗ vơi nhanh."
+      - id: prepare_simple_meal
+        text: "Dọn mâm cúng riêng mình"
+        effects: [{ flag: tet_children_absent }]
+        result_text: "Con cháu bận việc xa, năm nay không về kịp. Lão/bà thắp nén nhang, ngồi ăn Tết một mình mà lòng vẫn ấm."
+
+  - id: epidemic_hits_elderly_village
+    pack: farmer
+    type: skill_check
+    tone: dark
+    hook: epidemic
+    weave_level: flat
+    weight: 4
+    conditions:
+      age_range: [66, 87]
+    text: "Dịch bệnh tràn về xóm dưới. Tuổi này sức đã yếu, chỉ còn biết đóng cửa giữ mình và lo cho đàn cháu nhỏ."
+    choices:
+      - id: close_doors_protect_grandchildren
+        text: "Đóng cửa giữ cháu"
+        check: { stat: intellect, difficulty: 13 }
+        on_success: { effects: [{ flag: grandchildren_kept_safe }, { life_karma: +5 }] }
+        on_fail: { effects: [{ light: health, delta: -1 }] }
+        result_text: "Cửa cài then kỹ, ngày ngày chỉ nấu nước lá xông cho cả nhà."
+      - id: hire_local_healer
+        text: "Nhờ thầy lang trong làng"
+        effects: [{ light: wealth, delta: -1 }, { flag: hired_healer_for_epidemic }]
+        result_text: "Tốn thêm ít tiền dành dụm, nhưng có thầy lang trông chừng cũng an tâm hơn."
+
+  # --- C. ĐỜI THƯỜNG TUỔI GIÀ (9 lá) ---
+
+  - id: kitchen_smoke_returns
+    pack: farmer
+    type: passive
+    tone: tragic
+    weave_level: reactive
+    weight: 2
+    conditions:
+      age_range: [66, 87]
+      flags_required: [memory_kitchen_smoke]
+    text: "Chiều xuống, khói bếp nhà ai bay ngang ngõ. Lão/bà đứng sững, mùi khói ấy giống hệt bếp mẹ năm nào."
+    choices:
+      - id: watch_smoke_silently
+        text: "Lặng nhìn khói bay"
+        effects: [{ flag: kitchen_smoke_memory_returned }, { life_karma: +2 }]
+        result_text: "Không nói gì, chỉ đứng đó cho đến khi làn khói tan hẳn vào chiều muộn."
+
+  - id: kitchen_smoke_evening_calm
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 2
+    conditions:
+      age_range: [66, 87]
+      flags_forbidden: [memory_kitchen_smoke]
+    text: "Bếp nhà đỏ lửa mỗi chiều, khói lên thẳng rồi tan vào mái rạ. Lão/bà ngồi bên hiên, nhìn quen như mọi năm."
+    choices:
+      - id: watch_the_fire
+        text: "Ngồi nhìn bếp lửa"
+        effects: [{ life_karma: +1 }]
+        result_text: "Không có gì đặc biệt để nhớ, chỉ là một buổi chiều bình yên như bao buổi chiều khác."
+
+  - id: old_friends_remaining
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [66, 87]
+    character: S_childhood_friend
+    text: "Ra đầu ngõ, lão/bà đếm lại còn mấy người bạn thuở chăn trâu. Người bạn cũ giờ cũng lưng còng, tóc bạc."
+    choices:
+      - id: reminisce_old_stories
+        text: "Ngồi kể chuyện cũ"
+        effects: [{ affection: S_childhood_friend, delta: +2 }, { stat: strength, delta: -1 }]
+        result_text: "Hai người ngồi bên chén trà nguội, nhắc lại trò nghịch dại thuở nhỏ, cười khan mấy tiếng."
+      - id: greet_and_leave
+        text: "Chào hỏi rồi về"
+        effects: [{ affection: S_childhood_friend, delta: -1 }]
+        result_text: "Chỉ kịp gật đầu chào nhau giữa đường, ai về nhà nấy. Lão/bà tiếc một chút nhưng chân đã mỏi."
+
+  - id: temple_meditation
+    pack: farmer
+    type: passive
+    tone: zen
+    weave_level: flat
+    weight: 2
+    conditions:
+      age_range: [66, 87]
+      location: pagoda
+    text: "Chuông chùa ngân giữa trưa vắng. Lão/bà chống gậy bước qua tam quan, khói hương quyện trong nắng nhạt."
+    choices:
+      - id: sit_in_meditation
+        text: "Ngồi tĩnh tâm"
+        effects: [{ life_karma: +3 }]
+        result_text: "Không cầu gì nhiều, chỉ ngồi đó nghe tiếng mõ đều đều, lòng nhẹ như chưa từng mang gì cả."
+
+  - id: tell_stories_to_village_children
+    pack: farmer
+    type: choice
+    tone: peaceful
+    weave_level: flat
+    weight: 3
+    conditions:
+      age_range: [66, 87]
+      location: communal_house
+    text: "Lũ trẻ trong xóm quây quần dưới mái đình, nài lão/bà kể chuyện đời xưa. Chuyện nào kể trước đây?"
+    choices:
+      - id: tell_true_stories
+        text: "Kể chuyện đời thật"
+        effects: [{ flag: told_real_stories_to_children }, { life_karma: +2 }]
+        result_text: "Lão/bà kể chuyện mất mùa, chuyện đi phu, chuyện có thật cả. Lũ trẻ tròn mắt nghe, im phăng phắc."
+      - id: tell_fairy_tales
+        text: "Kể chuyện cổ tích"
+        effects: [{ flag: told_fairy_tales_to_children }]
+        result_text: "Chuyện Tấm Cám, chuyện ông Bụt hiện ra. Lũ trẻ cười khanh khách, quên cả về nhà ăn cơm."
+
+  - id: meet_old_rival_again
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [66, 87]
+    character: S_rival
+    text: "Ngoài chợ phiên, lão/bà chạm mặt người từng đối đầu cả một đời. Nay cũng còng lưng, chống gậy dò từng bước."
+    choices:
+      - id: approach_and_shake_hands
+        text: "Bước tới, bỏ qua hết"
+        effects: [{ life_karma: +5 }, { affection: S_rival, delta: +3 }]
+        result_text: "Hai bàn tay run run nắm lấy nhau. Không ai nhắc lại chuyện cũ, chỉ cười, một nụ cười muộn màng."
+      - id: nod_and_pass_by
+        text: "Gật đầu rồi đi qua"
+        effects: [{ flag: rivalry_unresolved }]
+        result_text: "Chỉ khẽ gật đầu, không ai nói thêm câu nào. Bóng hai người khuất dần hai phía chợ."
+
+  - id: longevity_ceremony_honor
+    pack: farmer
+    type: skill_check
+    tone: noble
+    weave_level: flat
+    weight: 3
+    one_time: true
+    conditions:
+      age_range: [66, 87]
+      location: communal_house
+    text: "Làng mở hội mừng thượng thọ. Các cụ cao niên được mời lên ngồi chiếu trên, chuyện trò đối đáp cùng lý trưởng."
+    choices:
+      - id: respond_politely
+        text: "Đối đáp lễ độ"
+        check: { stat: charm, difficulty: 12 }
+        on_success: { effects: [{ flag: village_respect }, { life_karma: +5 }] }
+        on_fail: { effects: [{ flag: awkward_at_honor_seat }] }
+        result_text: "Câu chuyện qua lại giữa chiếu trên, cả đình lắng nghe từng lời."
+      - id: sit_quietly
+        text: "Ngồi yên, ít lời"
+        effects: [{ flag: quiet_at_honor_seat }]
+        result_text: "Không đối đáp nhiều, chỉ ngồi mỉm cười gật đầu. Làng vẫn quý, chẳng ai trách gì."
+
+  - id: visit_parents_grave
+    pack: farmer
+    type: choice
+    tone: tragic
+    weave_level: reactive
+    weight: 3
+    conditions:
+      age_range: [66, 87]
+      flags_required: [father_dead, mother_dead]
+    text: "Tiết thanh minh, lão/bà chống gậy ra đồng, đến khoảnh mộ quen. Cỏ đã mọc xanh, bia đá đã mòn chữ."
+    choices:
+      - id: clear_grave_and_light_incense
+        text: "Dọn cỏ, thắp hương"
+        effects: [{ flag: visited_parents_grave }, { life_karma: +3 }]
+        result_text: "Nhổ từng cọng cỏ dại, cắm nén hương giữa nắng chiều. Không khóc, chỉ đứng lặng thật lâu."
+      - id: talk_to_the_grave
+        text: "Ngồi kể chuyện với mộ"
+        effects: [{ flag: visited_parents_grave }, { affection: S_mother, delta: +1 }]
+        result_text: "Lão/bà ngồi xuống bên mộ, kể chuyện con cháu, chuyện mùa màng, như thể cha mẹ vẫn còn nghe được."
+
+  - id: peaceful_old_age_evening
+    pack: farmer
+    type: passive
+    tone: peaceful
+    weave_level: flat
+    weight: 2
+    conditions:
+      age_range: [66, 87]
+    text: "Nắng chiều trải vàng sân gạch. Lão/bà ngồi võng đưa kẽo kẹt, nghe tiếng gà eo óc gọi nhau về chuồng."
+    choices:
+      - id: rest_in_hammock
+        text: "Nằm võng nghỉ ngơi"
+        effects: [{ life_karma: +1 }]
+        result_text: "Chẳng nghĩ ngợi gì nhiều, chỉ thấy lòng nhẹ tênh như gió chiều ngoài hiên."
